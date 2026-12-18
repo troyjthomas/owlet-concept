@@ -1715,6 +1715,11 @@ html body #cj .cjB .bnd .pr{margin-top:auto!important;padding-top:18px}
 
 /* card buttons: in from the right by the same amount as the text inset */
 .prod .mPr>.cta,.prod .mPr>.ck{right:14px!important}
+
+/* card buttons: equal inset from the right and bottom edges, everywhere */
+.prod .mPr>.cta,.prod .mPr>.ck,#membership .prod .mPr>.cta,#cj .prod .mPr>.ck{top:auto!important;bottom:var(--bi,4px)!important;margin:0!important}
+#cj .cjCard .ck{margin-bottom:var(--bs,2px)!important}
+@media(max-width:860px){#cj .cjCard .ck{margin-bottom:6px!important}}
 /* V3 r3 */
 .cares{-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 .tr.q{border:0!important}
