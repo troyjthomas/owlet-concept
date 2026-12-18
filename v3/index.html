@@ -1364,9 +1364,9 @@ body.navLite .mnav .mBurger{color:var(--ink)!important}
 a:hover>.cta,.bnd:hover>.cta{transform:translateX(3px)}
 .bnd .ck{top:auto!important;bottom:16px!important;right:16px!important;width:34px!important;height:34px!important}
 .bnd{padding-bottom:22px}
-#home .prod{position:relative;padding-right:0}
-#home .prod p{padding-right:52px}
-#home .prod .mPr{padding-right:52px}
+:is(#home,#membership) .prod{position:relative;padding-right:0}
+:is(#home,#membership) .prod p{padding-right:52px}
+:is(#home,#membership) .prod .mPr{padding-right:52px}
 #membership .inclHead{text-align:center}
 #membership .inclHead h2{margin-left:auto;margin-right:auto}
 #membership .inclNote{text-align:center}
@@ -1383,11 +1383,11 @@ a:hover>.cta,.bnd:hover>.cta{transform:translateX(3px)}
 /* card arrows: centred, bigger, heavier */
 .cta svg,.cta svg.ic{width:19px!important;height:19px!important;margin:0!important;vertical-align:0!important;display:block!important}
 .cta svg path{stroke-width:2.1}
-.cta,#home .prod>.cta,#home .prod>span.cta{padding:0!important}
+.cta,:is(#home,#membership) .prod>.cta,:is(#home,#membership) .prod>span.cta{padding:0!important}
 #membership .bnd .cta svg,.bnd .cta svg{width:17px!important;height:17px!important}
-#home .prod .cta svg{width:22px!important;height:22px!important}
-#home .prod .cta svg path{stroke-width:1.65}
-#home .prod .cta{width:38px;height:38px}
+:is(#home,#membership) .prod .cta svg{width:22px!important;height:22px!important}
+:is(#home,#membership) .prod .cta svg path{stroke-width:1.65}
+:is(#home,#membership) .prod .cta{width:38px;height:38px}
 
 /* Owlet One modules play forward and back with the scroll */
 #membership .media .amod{opacity:0;transform:translateY(18px) scale(.97);transition:opacity .6s var(--ease),transform .8s var(--ease)}
@@ -1424,8 +1424,8 @@ a:hover>.cta,.bnd:hover>.cta{transform:translateX(3px)}
 @media(min-width:861px){.chap.imm .feats.row{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 56px;padding:0}}
 
 /* card continuity: one family for home products and Owlet One bundles */
-#home .prod .ph,.prod .ph{background:#F3EFE9!important}
-#home .prod .ph img{mix-blend-mode:multiply}
+:is(#home,#membership) .prod .ph,.prod .ph{background:#F3EFE9!important}
+:is(#home,#membership) .prod .ph img{mix-blend-mode:multiply}
 .bnd .bt{padding:22px 14px 0}
 .bnd .bt>b{font:400 32px/1.1 var(--serif);letter-spacing:-.03em}
 .bnd .with{font-size:16px;margin-top:6px;color:var(--ink2)}
@@ -1454,6 +1454,17 @@ a:hover>.cta,.bnd:hover>.cta{transform:translateX(3px)}
 .uCard.uY{box-shadow:0 0 0 3px #FFC45E,0 20px 44px rgba(0,0,0,.2)!important}
 .stUi{margin-top:40px}
 @media(min-width:901px){.pTl{grid-template-rows:repeat(5,auto)}.pTl .st{grid-row:span 5;display:grid;grid-template-rows:subgrid;row-gap:0;align-content:start}.pTl .st>*{align-self:start}}
+
+/* standard product card, also on Owlet One */
+.prod .mPr{font-size:16px!important}
+.prod .mPr b{font-size:19px!important;font-weight:600;color:var(--ink)}
+.prod .mPr{flex-wrap:wrap}.prod .mPr span{flex-basis:100%;display:block;font-size:14px;color:var(--ink2);margin-top:2px}
+@media(min-width:861px){#app #membership .products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px;max-width:880px;margin:0 auto}}
+#membership .prod .ph{aspect-ratio:4/3!important}
+#membership .prod .ph .lk{width:100%;height:100%;border-radius:0;transition:transform 1.2s var(--ease)}
+#membership .prod:hover .ph .lk{transform:scale(1.045)}
+#membership .prod .ph .lk img{width:auto!important}
+.uCard,.uCard .amod,.uCard img{border-radius:20px}
 /* V3 r3 */
 .cares{-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 .tr.q{border:0!important}
@@ -1556,12 +1567,12 @@ br.mbr{display:none}
 }
 
 /* R4 global: home product cards take the bundle card treatment */
-#home .prod{display:flex;flex-direction:column;border-radius:28px;padding:12px 12px 22px;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(16,40,43,.08);text-decoration:none;transition:box-shadow .45s var(--ease),transform .5s var(--ease),background .45s}
-#home .prod:hover{background:#fff;transform:translateY(-3px)!important;box-shadow:0 0 0 1px rgba(16,40,43,.1),0 18px 40px rgba(15,43,46,.1)}
-#home .prod .ph{border-radius:18px!important;background:#fff}
-#home .prod>:not(.ph){margin-left:0!important;margin-right:0!important;padding-left:14px!important;padding-right:14px!important}
-#home .prod .mPr{padding-top:4px;font-size:15px}#home .prod .mPr b{font-weight:600}
-#home .prod .link{margin-top:10px}
+:is(#home,#membership) .prod{display:flex;flex-direction:column;border-radius:28px;padding:12px 12px 22px;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(16,40,43,.08);text-decoration:none;transition:box-shadow .45s var(--ease),transform .5s var(--ease),background .45s}
+:is(#home,#membership) .prod:hover{background:#fff;transform:translateY(-3px)!important;box-shadow:0 0 0 1px rgba(16,40,43,.1),0 18px 40px rgba(15,43,46,.1)}
+:is(#home,#membership) .prod .ph{border-radius:18px!important;background:#fff}
+:is(#home,#membership) .prod>:not(.ph){margin-left:0!important;margin-right:0!important;padding-left:14px!important;padding-right:14px!important}
+:is(#home,#membership) .prod .mPr{padding-top:4px;font-size:15px}:is(#home,#membership) .prod .mPr b{font-weight:600}
+:is(#home,#membership) .prod .link{margin-top:10px}
 .btn,button.btn,.navCta,.cjHead a,.cjHead button{white-space:nowrap}
 
 /* ===== R3 (real-device pass) ===== */
@@ -1650,7 +1661,7 @@ body.mmOpen #mobDock{transform:translateY(calc(100% + 40px + env(safe-area-inset
 body .mBurger .ic,body .mBurger svg{color:inherit!important}
 
 }
-@media(min-width:761px) and (max-width:1024px){:root{--mg:32px}#mobDock{left:50%;right:auto;width:min(560px,calc(100% - 20px));translate:-50% 0}#home .products{grid-template-columns:repeat(3,minmax(0,1fr))!important}#home .prod h3{font-size:22px}#pdp .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important}#pdp .tile.photo{grid-column:1!important;grid-row:1/3!important}#pdp .tile.app,#pdp .tile.tallp{grid-column:2!important;grid-row:1/3!important;min-height:0!important}#pdp .tile.stat{grid-column:auto!important;grid-row:auto!important}#pdp .tile.wide{grid-column:1/-1!important}}
+@media(min-width:761px) and (max-width:1024px){:root{--mg:32px}#mobDock{left:50%;right:auto;width:min(560px,calc(100% - 20px));translate:-50% 0}:is(#home,#membership) .products{grid-template-columns:repeat(3,minmax(0,1fr))!important}:is(#home,#membership) .prod h3{font-size:22px}#pdp .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important}#pdp .tile.photo{grid-column:1!important;grid-row:1/3!important}#pdp .tile.app,#pdp .tile.tallp{grid-column:2!important;grid-row:1/3!important;min-height:0!important}#pdp .tile.stat{grid-column:auto!important;grid-row:auto!important}#pdp .tile.wide{grid-column:1/-1!important}}
 @media(max-width:860px){/* ================= FOOTER (mobile, live HTML) ================= */
 footer.fImg .fWrap{display:none!important}
 .fMob{display:block;margin:0 -10px;border-radius:28px;overflow:hidden;color:#FCFBF9;background:linear-gradient(180deg,#1D464A 0%,#1F4C4F 45%,#3B7C74 100%);padding:28px 22px 26px}
@@ -1816,12 +1827,12 @@ body{font-size:16px}
 #home .secHead{display:block;margin-bottom:22px}
 #home .secHead h2,#home .center h2{font-size:36px!important;line-height:1.05}
 #home .secHead .link{display:inline-flex;margin-top:14px}
-#home .products{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--mg));padding:0 var(--mg) 4px;scroll-padding:0 var(--mg);scrollbar-width:none}
-#home .products::-webkit-scrollbar{display:none}
-#home .prod{flex:0 0 80%;scroll-snap-align:start;opacity:1!important;transform:none!important}
-#home .prod .ph{border-radius:24px}
-#home .prod h3{font-size:24px;margin:14px 0 4px}
-#home .prod p{font-size:15px;margin:0 0 8px}
+:is(#home,#membership) .products{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--mg));padding:0 var(--mg) 4px;scroll-padding:0 var(--mg);scrollbar-width:none}
+:is(#home,#membership) .products::-webkit-scrollbar{display:none}
+:is(#home,#membership) .prod{flex:0 0 80%;scroll-snap-align:start;opacity:1!important;transform:none!important}
+:is(#home,#membership) .prod .ph{border-radius:24px}
+:is(#home,#membership) .prod h3{font-size:24px;margin:14px 0 4px}
+:is(#home,#membership) .prod p{font-size:15px;margin:0 0 8px}
 #home .fanSec .center p{gap:10px}
 #home .fan{margin:32px calc(-1*var(--mg)) 0!important;padding:8px var(--mg) 28px!important;scroll-padding:0 var(--mg);scrollbar-width:none;gap:14px!important}
 #home .fan::-webkit-scrollbar{display:none}
@@ -1938,8 +1949,8 @@ body{font-size:16px}
 #pdp .pMain img{cursor:zoom-in}
 
 /* home */
-#home .prod .mPr{display:flex;gap:8px;align-items:baseline;margin:0 0 10px;font-size:14px;color:var(--ink2)}
-#home .prod .mPr b{color:var(--ink);font-weight:600;font-size:15px}
+:is(#home,#membership) .prod .mPr{display:flex;gap:8px;align-items:baseline;margin:0 0 10px;font-size:14px;color:var(--ink2)}
+:is(#home,#membership) .prod .mPr b{color:var(--ink);font-weight:600;font-size:15px}
 #home .fanSec .center p{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin-top:22px!important}
 #home .fanSec .center p .btn{justify-content:center;padding:0 12px;height:50px;width:100%}
 #home .scr{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -2073,8 +2084,8 @@ body.pdpOn .nav .navCta{display:none!important}
 #home .choice span{font-size:13px}
 #home .sec{padding-block:96px!important}
 #home .secHead{margin-bottom:28px}
-#home .products{padding-top:6px!important;padding-bottom:14px!important;gap:14px}
-#home .prod{flex:0 0 78%}
+:is(#home,#membership) .products{padding-top:6px!important;padding-bottom:14px!important;gap:14px}
+:is(#home,#membership) .prod{flex:0 0 78%}
 /* fan: loose screens, no card behind them, bigger */
 #home .fan{scroll-snap-type:x mandatory;gap:18px!important;padding:14px var(--mg) 30px!important}
 #home .scr{flex:0 0 66%!important;filter:none!important;transition:transform 1.1s var(--ease),opacity .8s;transform-origin:50% 100%}
@@ -2176,8 +2187,8 @@ body.pdpOn .nav .navCta{display:none!important}
 .mmBody .mmTrust{margin:22px var(--mg) 8px;font-size:12.5px;color:var(--ink2);text-align:center}
 .mmBody{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
 /* home cards: Shop sits on the bottom edge of every card */
-#home .prod .link{margin-top:auto!important;padding-top:12px}
-#home .prod .mPr{margin-bottom:0}
+:is(#home,#membership) .prod .link{margin-top:auto!important;padding-top:12px}
+:is(#home,#membership) .prod .mPr{margin-bottom:0}
 /* Owlet One band: the app card lines up with the copy above it */
 #home .mband .appcard{margin-left:24px!important;margin-right:24px!important}
 /* nav bar: shorter, same top line */
@@ -2229,7 +2240,7 @@ body.navTall .hhead .nav,body.navTall .mnav,body.navTall .mhead .mnav,.hhead .na
 #membership .stage button{height:40px!important}
 
 /* R6: swipe rails leave room for the hover lift and shadow, so nothing is cut off */
-#home .products{padding-top:14px!important;padding-bottom:52px!important;margin-top:-8px!important;margin-bottom:-38px!important}
+:is(#home,#membership) .products{padding-top:14px!important;padding-bottom:52px!important;margin-top:-8px!important;margin-bottom:-38px!important}
 #membership .bnds{padding-top:14px!important;padding-bottom:52px!important;margin-top:-10px!important;margin-bottom:-38px!important}
 
 /* ===== R7 ===== */
@@ -2369,9 +2380,9 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
 #cj .cjB .bnd .pr .pv{font-size:19px}
 #cj .cjB .bnd .pm{font-size:13px;margin-top:3px}
 #cj .cjB .bnd .ck{bottom:10px!important;right:10px!important;width:28px!important;height:28px!important}
-#home .prod .cta,#membership .bnd .cta{right:14px;bottom:14px}
+:is(#home,#membership) .prod .cta,#membership .bnd .cta{right:14px;bottom:14px}
 @media(max-width:760px){#membership .inclHead,#membership .inclNote{text-align:left}}
-#home .prod .mPr{margin-top:auto!important;padding-top:10px}
+:is(#home,#membership) .prod .mPr{margin-top:auto!important;padding-top:10px}
 /* V3 r3: privacy tile, left aligned on desktop */
 #pdp .tile.wide.priv .wI{justify-items:start}
 #pdp .tile.wide.priv .wI span{align-items:flex-start;text-align:left}
@@ -2541,7 +2552,7 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
     <section class="incl gut" id="included" data-bg="#F6F0E8">
       <div class="wrap">
         <div class="inclHead"><h2 class="serif" data-words>Everything in Owlet One.<br><span class="dim">Pick where you start.</span></h2></div>
-        <div class="bnds" id="bnds"></div>
+        <div class="products" id="bnds"></div>
         <p class="inclNote" data-rv>Every bundle includes Owlet360 in the app, then $19 a month starting about 30 days after checkout, with a 6‑month minimum. Owlet One is an ongoing membership. In‑app features, like live readings, need an active membership. Push notifications and the Base Station always work.</p>
         
       </div>
@@ -2608,9 +2619,9 @@ document.getElementById('faq').addEventListener('click',e=>{const b=e.target.clo
 /* bundles on the Owlet One page */
 let cjBundle=0;
 const bndCards=(join)=>BUNDLES.map((b,k)=>`<button class="bnd${join&&k===cjBundle?' sel':''}" data-bnd="${k}" ${join?'':'data-rv'} style="--d:${k*100}ms"><div class="ph">${LK(k)}</div><span class="ck">${ic('tick')}</span><div class="bt"><b>${b.t}</b><div class="with">${b.w}</div><div class="pr"><span class="pv">${b.p}</span><span class="pt">to start</span></div><div class="pm">then $19 a month</div>${join?'':`<span class="cta" aria-hidden="true">${ic('arrow')}</span>`}</div></button>`).join('');
-function renderBnds(){const el=document.getElementById('bnds');if(!el)return;el.innerHTML=bndCards(false)}
+function renderBnds(){const el=document.getElementById('bnds');if(!el)return;const T=['Dream\u00a0Sock®','Dream\u00a0Sock®<wbr> +\u00a0Dream\u00a0Sight™'];el.innerHTML=BUNDLES.map((b,k)=>`<a class="prod" href="#join" data-bnd="${k}" data-rv style="--d:${k*100}ms"><div class="ph">${LK(k)}</div><h3>${T[k]}</h3><p>${b.w}</p><div class="mPr"><b>${b.p}</b> to start<span>then $19 a month</span></div><span class="cta" aria-hidden="true">${ic('arrow')}</span></a>`).join('')}
 renderBnds();
-document.getElementById('bnds').addEventListener('click',e=>{const b=e.target.closest('[data-bnd]');if(!b)return;cjBundle=+b.dataset.bnd;document.querySelectorAll('.bnd').forEach(x=>x.classList.toggle('sel',x===b));setTimeout(()=>go('join',{join:startJoinFor()}),260)});
+document.getElementById('bnds').addEventListener('click',e=>{const b=e.target.closest('[data-bnd]');if(!b)return;e.preventDefault();cjBundle=+b.dataset.bnd;document.querySelectorAll('.bnd').forEach(x=>x.classList.toggle('sel',x===b));setTimeout(()=>go('join',{join:startJoinFor()}),260)});
 
 /* text wrap: try balance, fall back to pretty the moment a line is left with one word */
 function lineCheck(el){const segs=[[]];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=tw.nextNode()){if(n.nodeType===1){if(n.tagName==='BR')segs.push([]);continue}const t=n.textContent;const re=/\S+/g;let m;while(m=re.exec(t)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rc=r.getClientRects()[0];if(rc&&rc.width)segs[segs.length-1].push(Math.round(rc.top+rc.height/2))}}
@@ -2903,7 +2914,7 @@ document.addEventListener('click',e=>{if(!PDPK)return;const o=e.target.closest('
  const b=e.target.closest('#bbxPick button[data-b]');if(b){BBX=b.dataset.b;try{localStorage.setItem('owletBbx2',BBX)}catch(_){}pdpRefreshBuy()}});
 document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('#pdp .bOpt');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pdpSel(o.dataset.opt)}});
 addEventListener('scroll',()=>{pdpBg();if(!PDPK)return;pdpNight();const bb=document.querySelector('#pdp .bCtas');if(!bb)return;document.getElementById('pdp').classList.toggle('barOn',bb.getBoundingClientRect().bottom<90)},{passive:true});
-const UIK={'dream-sock':['r:Live health readings:90','y:st_place.webp:Sock placement issue, shown in the app when the Base Station glows yellow','r:Theo is sleeping soundly:94','g:st_morn.webp:Morning Report, a restful night'],'dream-sight':['i:ui_sight.webp:Live view with two-way talk','i:st_cry.webp:Notification, Dream Sight crying detected','','i:st_room.webp:Room temperature and humidity'],'dream-duo':['i:ui_sight.webp:Live view','i:st_cry.webp:Notification, Dream Sight crying detected','r:Theo is sleeping soundly:94','g:st_morn.webp:Morning Report, a restful night'],'smart-thermometer':['i:st_tsync.webp:Notification, new temperature reading 98.6°F','i:st_tmem.webp:Readings synced to the profile','','g:uig_temp.webp:Temperature history chart']};
+const UIK={'dream-sock':['i:st_conn.webp:Connecting to Base Station. Rest assured, if your Base Station light is green, Theodore is still being monitored','y:st_place.webp:Sock placement issue, shown in the app when the Base Station glows yellow','r:Theo is sleeping soundly:94','g:st_morn.webp:Morning Report, a restful night'],'dream-sight':['i:ui_sight.webp:Live view with two-way talk','i:st_cry.webp:Notification, Dream Sight crying detected','','i:st_room.webp:Room temperature and humidity'],'dream-duo':['i:ui_sight.webp:Live view','i:st_cry.webp:Notification, Dream Sight crying detected','r:Theo is sleeping soundly:94','g:st_morn.webp:Morning Report, a restful night'],'smart-thermometer':['i:st_tsync.webp:Notification, new temperature reading 98.6°F','i:st_tmem.webp:Readings synced to the profile','','g:uig_temp.webp:Temperature history chart']};
 function stUi(k){if(!k)return '';const [t,f,alt]=k.split(':');if(t==='r')return `<div class="uCard uR"><div class="amod aRead" aria-label="${f} in the Owlet Dream app: all readings are normal, pulse rate ${alt} bpm, oxygen 98 percent"><div class="amH"><b>${f}</b><i class="amQ">?</i></div><div class="amS">All readings are normal</div><div class="amR"><div><img class="amI hb" src="assets/appicon_heart.svg" alt=""><span><b>${alt}</b><em>bpm</em><small>Pulse Rate</small></span></div><div><img class="amI" src="assets/appicon_lungs.svg" alt=""><span><b>98</b><em>%</em><small>Oxygen</small></span></div></div></div></div>`;return `<div class="uCard ${t==='g'?'uG':t==='y'?'uI uY':'uI'}"><img src="assets/${f}" alt="${alt}" loading="lazy"></div>`}
 function pdpNight(){const sec=document.getElementById('pNight');if(!sec)return;const tl=sec.querySelector('.pTl');if(innerWidth<900){tl.style.setProperty('--p',1);sec.querySelectorAll('.pTl .st').forEach(x=>{x.classList.add('on');x.classList.remove('done');const u=x.querySelector('.stUi');if(u){const t=u.getBoundingClientRect().top;u.classList.toggle('in',t<innerHeight*.82)}});return}const r=sec.getBoundingClientRect();const range=sec.offsetHeight-innerHeight;const p=clamp(-r.top/range,0,1);const n=sec.querySelectorAll('.pTl .st').length;const idx=Math.min(n-1,Math.floor(p*n*0.999+0.0001));tl.style.setProperty('--p',Math.min(1,(idx+ Math.min(1,(p*n-idx)))/n));sec.querySelectorAll('.pTl .st').forEach((x,i)=>{x.classList.toggle('on',i===idx);x.classList.toggle('done',i<idx);const u=x.querySelector('.stUi');if(u)u.classList.toggle('in',p*n>i+.3)})}
 /* ===== /PDPs ===== */
