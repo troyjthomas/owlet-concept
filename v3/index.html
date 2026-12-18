@@ -1554,6 +1554,27 @@ html body #cj .cjB .bnd .pr{margin-top:auto!important;padding-top:18px}
 #pdp .pNight .stUi .uNote p{color:rgba(28,28,30,.72)!important}
 .stUi .uNote{transform:translateY(-16px) scale(.97)!important;filter:blur(8px)}
 .stUi.in .uNote{transform:none!important;filter:none}
+
+/* Owlet One: compact bundle comparison */
+.bCmp{max-width:980px;margin:28px auto 0;text-align:center}
+.bCmpTg{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(16,40,43,.1);font:600 15px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .3s}
+.bCmpTg:hover{background:#fff}
+.bCmpTg svg{width:16px;height:16px;transform:rotate(90deg);transition:transform .45s var(--ease)}
+.bCmpTg[aria-expanded="true"] svg{transform:rotate(-90deg)}
+.bCmpP{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.bCmp.open .bCmpP{grid-template-rows:1fr}
+.bCmpIn{overflow:hidden;min-height:0}
+.bCmpIn .cmpT{margin-top:20px;text-align:left;opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.bCmp.open .cmpT{opacity:1;transform:none}
+.cmpT.bT .cr{grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr))}
+.cmpT.bT .ch span{font-size:11.5px}
+.cmpT.bT .cr>span:nth-child(2),.cmpT.bT .cr>span:nth-child(3){background:rgba(255,255,255,.6)}
+.cmpT.bT .ch>span:nth-child(2),.cmpT.bT .ch>span:nth-child(3){border-radius:16px 16px 0 0}
+.cmpT.bT .cp>span:nth-child(2),.cmpT.bT .cp>span:nth-child(3){border-radius:0 0 16px 16px}
+.cmpT.bT .cr>span{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cmpT.bT .cr>span:first-child{align-items:flex-start}
+.cmpT.bT .cp b{font:600 19px/1.2 var(--sans)}
+@media(max-width:760px){.cmpT.bT{font-size:12.5px;padding:4px 6px 10px}.cmpT.bT .cr{grid-template-columns:minmax(0,1.05fr) repeat(3,minmax(0,1fr))}.cmpT.bT .cr>span{padding:9px 4px}.cmpT.bT .ch span{font-size:9.5px;letter-spacing:.03em}.cmpT.bT .cp b{font-size:15px}.bCmp{margin-top:20px}}
 /* V3 r3 */
 .cares{-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 .tr.q{border:0!important}
@@ -2643,6 +2664,7 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
         <div class="inclHead"><h2 class="serif" data-words>Everything in Owlet One.<br><span class="dim">Pick where you start.</span></h2></div>
         <div class="products" id="bnds"></div>
         <p class="inclNote" data-rv>Every bundle includes Owlet360 in the app, then $19 a month starting about 30 days after checkout, with a 6‑month minimum. Owlet One is an ongoing membership. In‑app features, like live readings, need an active membership. Push notifications and the Base Station always work.</p>
+        <div class="bCmp"><button class="bCmpTg" type="button" aria-expanded="false" aria-controls="bCmpP">Compare the two ways to start <i data-ic="chev"></i></button><div class="bCmpP" id="bCmpP"><div class="bCmpIn"><div class="cmpT bT" role="table" aria-label="The two Owlet One bundles compared with buying on your own"><div class="cr ch" role="row"><span></span><span role="columnheader">Dream Sock bundle</span><span role="columnheader">Dream Sock + Dream Sight bundle</span><span role="columnheader">On your own</span></div><div class="cr" role="row"><span role="rowheader">Dream Sock®</span><span>Included</span><span>Included</span><span>$299</span></div><div class="cr" role="row"><span role="rowheader">Dream Sight™</span><span class="na">–</span><span>Included</span><span>$99.99</span></div><div class="cr" role="row"><span role="rowheader">Floor Stand</span><span class="na">–</span><span>Included</span><span>Sold separately</span></div><div class="cr" role="row"><span role="rowheader">Owlet Smart Thermometer</span><span>Included</span><span>Included</span><span>$50</span></div><div class="cr" role="row"><span role="rowheader">Owlet360™</span><span>Included</span><span>Included</span><span>$9.99/month</span></div><div class="cr" role="row"><span role="rowheader">Warranty</span><span>2 years</span><span>2 years</span><span>1 year</span></div><div class="cr" role="row"><span role="rowheader">Infant CPR course</span><span>Included</span><span>Included</span><span class="na">–</span></div><div class="cr" role="row"><span role="rowheader">Exclusive gift drops</span><span>Included</span><span>Included</span><span class="na">–</span></div><div class="cr" role="row"><span role="rowheader">Partner offers</span><span>Up to $20 value a month</span><span>Up to $20 value a month</span><span class="na">–</span></div><div class="cr cp" role="row"><span role="rowheader">What you pay</span><span><b>$149</b><small>to start, then $19 a month</small></span><span><b>$299</b><small>to start, then $19 a month</small></span><span><b>Device prices</b><small>plus $9.99 a month for Owlet360</small></span></div></div></div></div></div>
         
       </div>
     </section>
@@ -3025,6 +3047,8 @@ render(routeFromHash()==='join'?'home':routeFromHash());
 (()=>{const run=m=>{m.querySelectorAll('[data-to]').forEach(e=>{if(e._d)return;e._d=1;const to=+e.dataset.to,dec=+(e.dataset.dec||0),fr=e.dataset.from!=null?+e.dataset.from:0,t0=performance.now(),D=1600;const f=t=>{const k=Math.min(1,(t-t0)/D),v=fr+(to-fr)*(1-Math.pow(1-k,3));e.textContent=v.toFixed(dec);if(k<1)requestAnimationFrame(f)};e.textContent=fr.toFixed(dec);requestAnimationFrame(f)})};
  const amIO=new IntersectionObserver(es=>es.forEach(x=>{const m=x.target;if(x.isIntersecting){if(!m.classList.contains('amOn')){m.classList.add('amOn');run(m)}}else{m.classList.remove('amOn');m.querySelectorAll('[data-to]').forEach(e=>{e._d=0})}}),{threshold:.35});document.querySelectorAll('#membership .media').forEach(m=>{if(m.querySelector('.amod'))amIO.observe(m)});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{document.querySelectorAll('[data-tick]').forEach((b,j)=>{if(!b.closest('.media.amOn,.stUi.in'))return;const [lo,hi]=b.dataset.tick.split(',').map(Number);const cur=+b.textContent;let v=lo+Math.floor(Math.random()*(hi-lo+1));if(v===cur)return;setTimeout(()=>{const st=v>cur?1:-1;let x=cur;const step=()=>{x+=st;b.textContent=x;if(x!==v)setTimeout(step,170)};step()},j%2?900:0)})},3200)})();
+
+{const bc=document.querySelector('.bCmpTg');if(bc)bc.addEventListener('click',()=>{const w=bc.closest('.bCmp');const o=!w.classList.contains('open');w.classList.toggle('open',o);bc.setAttribute('aria-expanded',o)})}
 
 /* ===== MOBILE layer ===== */
 (()=>{
