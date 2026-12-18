@@ -1321,13 +1321,13 @@ body.navLite .mnav .mBurger{color:var(--ink)!important}
 .amArc path{fill:none;stroke-width:9;stroke-linecap:round}
 .amArc .bg{stroke:rgba(102,149,142,.55)}
 .amArc .fg{stroke:#A4E0CC;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.8s var(--ease) .4s}
-.media.in .amArc .fg{stroke-dashoffset:84}
+.media.amOn .amArc .fg{stroke-dashoffset:84}
 .amMoon svg{width:22px;height:22px}
 .amRest{display:block;color:#A4E0CC;font-size:16px;font-weight:700;margin:2px 0 10px}
 .amPill{display:inline-block;background:rgba(255,255,255,.08);border-radius:99px;padding:6px 12px;font-size:12.5px;font-variant-numeric:tabular-nums}
 .amStage{display:flex;height:14px;margin:16px 0 8px;border-top:1px solid rgba(255,255,255,.08);padding-top:14px;box-sizing:content-box}
 .amStage i{display:block;height:14px;width:0;background:var(--c);transition:width .5s var(--ease)}
-.media.in .amStage i{width:var(--w)}
+.media.amOn .amStage i{width:var(--w)}
 .amStage i:nth-child(1){transition-delay:.8s}.amStage i:nth-child(2){transition-delay:.86s}.amStage i:nth-child(3){transition-delay:.92s}.amStage i:nth-child(4){transition-delay:.98s}.amStage i:nth-child(5){transition-delay:1.04s}.amStage i:nth-child(6){transition-delay:1.1s}.amStage i:nth-child(7){transition-delay:1.16s}.amStage i:nth-child(8){transition-delay:1.22s}.amStage i:nth-child(9){transition-delay:1.28s}.amStage i:nth-child(10){transition-delay:1.34s}.amStage i:nth-child(11){transition-delay:1.4s}
 .amTimes{display:flex;justify-content:space-between;font-size:11px;opacity:.85;text-align:left}
 .amTimes span:last-child{text-align:right}
@@ -1335,20 +1335,20 @@ body.navLite .mnav .mBurger{color:var(--ink)!important}
 .amRows{margin-top:12px;display:grid;gap:8px;font-size:12.5px;text-align:left}
 .amRows div{display:grid;grid-template-columns:52px 70px 1fr;align-items:center}
 .amRows i{display:block;height:9px;width:0;background:var(--c);transition:width 1s var(--ease) 1.4s}
-.media.in .amRows i{width:var(--w)}
+.media.amOn .amRows i{width:var(--w)}
 .aTemp{padding:18px 18px 12px}
 .amT{display:flex;gap:10px;align-items:center}.amT svg{width:20px;height:20px}
 .amTip{display:inline-block;background:#D7EFE6;color:#132629;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;margin:14px 0 8px;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease) 1.9s,transform .6s var(--ease) 1.9s}
 .amTip small{display:block;font-weight:600;font-size:12px;opacity:.8}
-.media.in .amTip{opacity:1;transform:none}
+.media.amOn .amTip{opacity:1;transform:none}
 .amChart{width:100%;display:block}
 .amChart .ax text{fill:rgba(252,251,249,.7);font:500 10px var(--sans)}
 .amChart .ax line{stroke:rgba(252,251,249,.18)}
 .amChart .ln{fill:none;stroke:#A4E0CC;stroke-width:1.6;stroke-dasharray:4 4}
 .amChart .ln{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--ease) .5s}
-.media.in .amChart .ln{clip-path:inset(0 0 0 0)}
+.media.amOn .amChart .ln{clip-path:inset(0 0 0 0)}
 .amChart .dt circle{fill:#E8F6F0;opacity:0;transition:opacity .3s}
-.media.in .amChart .dt circle{opacity:1}
+.media.amOn .amChart .dt circle{opacity:1}
 .amChart .dt circle:nth-child(1){transition-delay:.6s}.amChart .dt circle:nth-child(2){transition-delay:.85s}.amChart .dt circle:nth-child(3){transition-delay:1.1s}.amChart .dt circle:nth-child(4){transition-delay:1.35s}.amChart .dt circle:nth-child(5){transition-delay:1.6s}.amChart .dt circle:nth-child(6){transition-delay:1.85s}
 @media(max-width:860px){.chap.imm .aRead{width:auto;left:16px;right:16px;top:16px}.amR b{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.amI.hb{animation:none}}
@@ -1372,71 +1372,33 @@ a:hover>.cta,.bnd:hover>.cta{transform:translateX(3px)}
 #membership .inclNote{text-align:center}
 
 
-/* softer night text: colour follows the background continuously */
-.pNight[style*="--ntr"] .pNh h2,.pNight[style*="--ntr"] .pTl b,.pNight[style*="--ntr"] .tlI{color:rgb(var(--ntr))!important;transition:color .25s linear!important}
-.pNight[style*="--ntr"] .pTl p,.pNight[style*="--ntr"] .pTl small,.pNight[style*="--ntr"] .pnSub{color:rgba(var(--ntr),.68)!important;transition:color .25s linear!important}
 
-/* PDP night: app UI under each step */
-.stUi{margin-top:22px;max-width:300px}
-.stUi:empty{display:none}
-.stUi .amod{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .9s var(--ease);box-shadow:0 20px 44px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.06)}
-.stUi.in .amod{opacity:1;transform:none}
-.uSm{padding:16px 18px!important;border-radius:20px!important}
-.uSm .amH b{font-size:15px!important}
-.uSm.aRead .amR{gap:22px;margin-top:12px}.uSm.aRead .amR b{font-size:28px}.uSm.aRead .amS{font-size:13px}.uSm .amI{width:22px;height:22px}
-.uSm.aMorn{text-align:center}.uSm.aMorn .amArc{width:58%;margin-bottom:-46px}
-.stUi.in .amArc .fg{stroke-dashoffset:84}
-.stUi.in .amChart .ln{clip-path:inset(0 0 0 0)}.stUi.in .amChart .dt circle{opacity:1}
-.uN{padding:14px 16px!important;border-radius:20px!important;background:rgba(29,70,75,.92)!important}
-.uNh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.uNh small{font-size:11.5px;opacity:.7;font-weight:600}.uNh small:last-child{margin-left:auto;font-weight:500}
-.uNa{width:22px;height:22px;border-radius:6px;background:#A4E0CC;color:#0B1B1D;display:grid;place-items:center}.uNa svg{width:13px;height:13px}
-.uN b{display:block;font-size:14.5px;font-weight:600}.uN p{margin:2px 0 0!important;font-size:13px!important;line-height:1.4;color:rgba(252,251,249,.75)!important}
-.uSpark{width:100%;display:block;margin:12px 0 6px}.uSpark rect{fill:rgba(164,224,204,.1)}.uSpark path{fill:none;stroke:#A4E0CC;stroke-width:2;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s var(--ease) .3s}
-.stUi.in .uSpark path{stroke-dashoffset:0}
-.uFoot{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(252,251,249,.7);font-variant-numeric:tabular-nums}
-.uPair{display:flex;gap:26px;margin-top:12px}.uPair b{font-size:30px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.uPair em{font-style:normal;font-size:14px;font-weight:600;margin-left:4px}.uPair small{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
-.uList{margin-top:10px;display:grid}.uList div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px;font-variant-numeric:tabular-nums}.uList span{opacity:.75}
-.uLive{padding:0!important;overflow:hidden;border-radius:20px!important;background:#0B1B1D!important}.uLive img{display:block;width:100%;height:auto}
-.uWave{display:flex;align-items:center;gap:4px;height:46px;margin:12px 0 8px}.uWave i{flex:1;height:var(--h);background:#A4E0CC;border-radius:3px;transform-origin:center;animation:uw 1s ease-in-out var(--d) infinite alternate}
-@keyframes uw{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-.amT svg{flex:none}
-.pTl .st .stUi .amod p,.pTl .st .stUi .amod b,.pTl .st .stUi .amod small,.pTl .st .stUi .amod em,.pTl .st .stUi .amod span{color:inherit}
-@media(prefers-reduced-motion:reduce){.uWave i{animation:none}.stUi .amod{transition:none}}
+/* PDP night: real app UI under each step */
+.stUi .uCard{border-radius:20px;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .8s var(--ease);box-shadow:0 20px 44px rgba(0,0,0,.2),0 0 0 1px rgba(255,255,255,.06)}
+.stUi.in .uCard{opacity:1;transform:none}
+.uCard img{display:block;width:100%;height:auto}
+.uCard.uG{background:linear-gradient(180deg,#1F2F32,#132629);padding:16px 18px}
+@media(prefers-reduced-motion:reduce){.stUi .uCard{transition:none}}
 
+/* card arrows: centred, bigger, heavier */
+.cta svg,.cta svg.ic{width:19px!important;height:19px!important;margin:0!important;vertical-align:0!important;display:block!important}
+.cta svg path{stroke-width:2.1}
+.cta,#home .prod>.cta,#home .prod>span.cta{padding:0!important}
+#membership .bnd .cta svg,.bnd .cta svg{width:17px!important;height:17px!important}
+#home .prod .cta svg{width:22px!important;height:22px!important}
+#home .prod .cta{width:38px;height:38px}
+
+/* Owlet One modules play forward and back with the scroll */
+#membership .media .amod{opacity:0;transform:translateY(18px) scale(.97);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+#membership .media.amOn .amod{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#membership .media .amod{opacity:1;transform:none;transition:none}}
 @media(min-width:901px){.pTl .st,.pTl .st.done,.pTl .st.on{opacity:1}.pTl .st>:not(.stUi){opacity:.28;transition:opacity .6s var(--ease)}.pTl .st.done>:not(.stUi){opacity:.55}.pTl .st.on>:not(.stUi){opacity:1}}
-#pdp .pNight .stUi .amod{color:#FCFBF9!important}
-#pdp .pNight .stUi .amod :is(b,small,em,span){color:inherit!important}
-#pdp .pNight .stUi .amod p{color:rgba(252,251,249,.75)!important;opacity:1!important}
-#pdp .pNight .stUi .amod b.amRest{color:#A4E0CC!important}
-#pdp .pNight .stUi .uNa{color:#0B1B1D!important}
-#pdp .pNight .stUi .amod b{font-family:var(--sans)!important;margin:0;letter-spacing:normal}
-#pdp .pNight .stUi .uPair b,#pdp .pNight .stUi .amR b{letter-spacing:-.02em}
-#pdp .pNight .stUi .amod b{display:inline;font-size:inherit!important;line-height:1.25;font-weight:600}
-#pdp .pNight .stUi .amod .amH b{font-size:15px!important}
-#pdp .pNight .stUi .uN b{display:block;font-size:14.5px!important}
-#pdp .pNight .stUi .uPair b{font-size:30px!important;line-height:1.1}
-#pdp .pNight .stUi .amR b{font-size:28px!important;line-height:1.1}
-#pdp .pNight .stUi .uList b{font-size:13.5px!important}
-#pdp .pNight .stUi .amod b.amRest{display:block;text-align:center;font-size:16px!important;font-weight:700;margin:2px 0 10px}
-#pdp .pNight .stUi .amod small{font-size:12.5px!important;margin:2px 0 0}
-#pdp .pNight .stUi .uNh small{font-size:11.5px!important;margin:0}#pdp .pNight .stUi .uNh small:last-child{margin-left:auto}
-
-/* checkout: Owlet One card above the summary */
-.cjSide{display:grid;gap:16px;align-self:start;min-width:0}
-.cjPh{position:relative;border-radius:24px;overflow:hidden;height:240px;color:#FCFBF9}
-.cjPh img{width:100%;height:100%;object-fit:cover;display:block}
-.cjPh::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(11,27,29,.78))}
-.cjPh div{position:absolute;z-index:1;left:22px;right:22px;bottom:20px}
-.cjPh small{font-size:12.5px;opacity:.85;font-weight:600}
-.cjPh b{display:block;font:400 30px/1.1 var(--serif);letter-spacing:-.02em;margin:2px 0 6px}
-.cjPh span{font-size:13.5px;opacity:.9;text-wrap:pretty}
-@media(max-width:860px){.cjPh{display:none}}
+.uCard.uI{background:#132629}
 /* V3 r3 */
 .tr.q{border:0!important}
-.tile.wide.priv{background:#8ABDA2;color:#0B1B1D}
-.tile.wide.priv .wI em{color:rgba(11,27,29,.72)}
-.tile.wide.priv .wI .ck{background:none;color:#0B1B1D}
+.tile.wide.priv{background:#1D464B;color:#FCFBF9}
+.tile.wide.priv .wI em{color:rgba(252,251,249,.72)}
+.tile.wide.priv .wI .ck{background:none;color:#A4E0CC}
 </style>
 <style id="mobCss">.tile.app .apS{border-radius:0!important;overflow:visible!important}
 .cjBn .bnHd{display:flex!important;justify-content:space-between;align-items:baseline;gap:12px;padding-right:8px}
@@ -2518,7 +2480,7 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
       <div class="wrap">
         <div class="inclHead"><h2 class="serif" data-words>Everything in Owlet One.<br><span class="dim">Pick where you start.</span></h2></div>
         <div class="bnds" id="bnds"></div>
-        <p class="inclNote" data-rv>Every bundle includes Owlet360 in the app, then $19 a month starting about 30 days after checkout, with a 6‑month minimum.<br>Owlet One is an ongoing membership. In‑app features, like live readings, need an active membership. Push notifications and the Base Station always work.</p>
+        <p class="inclNote" data-rv>Every bundle includes Owlet360 in the app, then $19 a month starting about 30 days after checkout, with a 6‑month minimum. Owlet One is an ongoing membership. In‑app features, like live readings, need an active membership. Push notifications and the Base Station always work.</p>
         
       </div>
     </section>
@@ -2663,7 +2625,7 @@ document.body.classList.add('navTall');
 function pkH(){const pk=document.querySelector('.picker');if(pk&&pk.offsetHeight)document.documentElement.style.setProperty('--pkH',pk.offsetHeight+'px')}addEventListener('resize',pkH);addEventListener('hashchange',()=>{requestAnimationFrame(pkH);setTimeout(pkH,120);setTimeout(pkH,600)});setTimeout(pkH,100);setTimeout(pkH,1500);{const pkEl=document.querySelector('.picker');if(pkEl&&window.ResizeObserver){const pkRO=new ResizeObserver(pkH);pkRO.observe(pkEl)}}
 
 const NIGHT_KF=[[0,[252,251,249]],[.1,[15,43,46]],[.45,[17,46,48]],[.58,[34,74,72]],[.68,[92,124,112]],[.77,[170,170,150]],[.85,[222,198,176]],[.93,[244,236,226]],[1,[252,251,249]]];
-function pdpBg(){if(!PDPK){document.body.style.backgroundColor='';return}const sec=document.getElementById('pNight');if(!sec||innerWidth<900){document.body.style.backgroundColor='';if(sec){sec.classList.remove('dk');sec.style.removeProperty('--ntr')}return}const r=sec.getBoundingClientRect();const start=innerHeight*.9,total=sec.offsetHeight;const t=clamp((start-r.top)/(total),0,1);let a=NIGHT_KF[0],b=NIGHT_KF[NIGHT_KF.length-1];for(let i=0;i<NIGHT_KF.length-1;i++){if(t>=NIGHT_KF[i][0]&&t<=NIGHT_KF[i+1][0]){a=NIGHT_KF[i];b=NIGHT_KF[i+1];break}}const k=smooth((t-a[0])/((b[0]-a[0])||1));const c=a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*k));document.body.style.backgroundColor=`rgb(${c.join(',')})`;const L=(.2126*c[0]+.7152*c[1]+.0722*c[2])/255;sec.classList.toggle('dk',L<.5);{let w=clamp((.66-L)/.32,0,1);w=w*w*(3-2*w);const ink=[16,40,43],cr=[252,251,249],m=ink.map((v,j)=>Math.round(v+(cr[j]-v)*w));sec.style.setProperty('--ntr',m.join(','))}}
+function pdpBg(){if(!PDPK){document.body.style.backgroundColor='';return}const sec=document.getElementById('pNight');if(!sec||innerWidth<900){document.body.style.backgroundColor='';if(sec){sec.classList.remove('dk');sec.style.removeProperty('--ntr')}return}const r=sec.getBoundingClientRect();const start=innerHeight*.9,total=sec.offsetHeight;const t=clamp((start-r.top)/(total),0,1);let a=NIGHT_KF[0],b=NIGHT_KF[NIGHT_KF.length-1];for(let i=0;i<NIGHT_KF.length-1;i++){if(t>=NIGHT_KF[i][0]&&t<=NIGHT_KF[i+1][0]){a=NIGHT_KF[i];b=NIGHT_KF[i+1];break}}const k=smooth((t-a[0])/((b[0]-a[0])||1));const c=a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*k));document.body.style.backgroundColor=`rgb(${c.join(',')})`;const L=(.2126*c[0]+.7152*c[1]+.0722*c[2])/255;sec.classList.toggle('dk',L<.5)}
 function ftGap(){}
 function toneBurst(){const t0=performance.now();(function f(){updTone(true);if(performance.now()-t0<1800)requestAnimationFrame(f)})()}
 addEventListener('hashchange',toneBurst);addEventListener('load',toneBurst);setTimeout(toneBurst,300);addEventListener('resize',()=>updTone(true));
@@ -2877,22 +2839,9 @@ document.addEventListener('click',e=>{if(!PDPK)return;const o=e.target.closest('
  const b=e.target.closest('#bbxPick button[data-b]');if(b){BBX=b.dataset.b;try{localStorage.setItem('owletBbx2',BBX)}catch(_){}pdpRefreshBuy()}});
 document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('#pdp .bOpt');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pdpSel(o.dataset.opt)}});
 addEventListener('scroll',()=>{pdpBg();if(!PDPK)return;pdpNight();const bb=document.querySelector('#pdp .bCtas');if(!bb)return;document.getElementById('pdp').classList.toggle('barOn',bb.getBoundingClientRect().bottom<90)},{passive:true});
-const UIK={'dream-sock':['read','fit','calm','report'],'dream-sight':['live','cry','talk','room'],'dream-duo':['live','cry','read','report'],'smart-thermometer':['temp','saved','hist','chart']};
-function stUi(k){const H=(t,i)=>`<div class="amH"><span class="amT">${ic(i)}<b>${t}</b></span></div>`;
- const N=(t,b)=>`<div class="amod uN"><div class="uNh"><span class="uNa">${ic('bell')}</span><small>Owlet Dream</small><small>now</small></div><b>${t}</b><p>${b}</p></div>`;
- if(k==='read')return `<div class="amod aRead uSm" aria-label="Live health readings: pulse rate 92 bpm, oxygen 98 percent"><div class="amH"><b>Live health readings</b></div><div class="amS">All readings are normal</div><div class="amR"><div><img class="amI hb" src="assets/appicon_heart.svg" alt=""><span><b>92</b><em>bpm</em><small>Pulse Rate</small></span></div><div><img class="amI" src="assets/appicon_lungs.svg" alt=""><span><b>98</b><em>%</em><small>Oxygen</small></span></div></div></div>`;
- if(k==='fit')return N('Check the sock’s fit','The Base Station is glowing yellow. Adjust the sock to keep readings coming.');
- if(k==='cry')return N('Crying detected','Tap to open the live view.');
- if(k==='calm')return `<div class="amod uSm" aria-label="Pulse rate steady over the last hour">${H('Pulse rate, last hour','pulse')}<svg class="uSpark" viewBox="0 0 260 70" aria-hidden="true"><rect x="0" y="18" width="260" height="34" rx="6"/><path d="M4 36 C24 30 40 40 60 35 S96 31 116 37 S150 40 170 34 S206 31 226 36 S248 38 256 35"/></svg><div class="uFoot"><span>2:00 AM</span><span>Steady</span><span>2:40 AM</span></div></div>`;
- if(k==='report')return `<div class="amod aMorn uSm" aria-label="Morning Report: restful night, total night sleep 9 hours 12 minutes"><svg class="amArc" viewBox="0 0 200 116" aria-hidden="true"><path class="bg" d="M28 104 A76 76 0 1 1 172 104"/><path class="fg" d="M28 104 A76 76 0 1 1 172 104"/></svg><div class="amMoon">${ic('moon')}</div><b class="amRest">Restful</b><div class="amPill">Total Night Sleep: 9h 12m</div></div>`;
- if(k==='live')return `<div class="amod uLive" aria-label="Live view in the Owlet Dream app"><img src="assets/ui_sight.webp" alt=""></div>`;
- if(k==='talk')return `<div class="amod uSm uTalk" aria-label="Two-way talk in the Owlet Dream app">${H('Talking','mic')}<div class="uWave" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="--d:${(i*.07)%.9}s;--h:${30+((i*37)%60)}%"></i>`).join('')}</div><div class="uFoot"><span>Hold to talk</span><span>0:12</span></div></div>`;
- if(k==='room')return `<div class="amod uSm" aria-label="Room temperature 70 degrees, humidity 48 percent">${H('Nursery','home')}<div class="uPair"><div><b>70</b><em>°F</em><small>Room temperature</small></div><div><b>48</b><em>%</em><small>Humidity</small></div></div></div>`;
- if(k==='temp')return `<div class="amod uSm" aria-label="Temperature 99.1 degrees Fahrenheit">${H('Temperature','thermo')}<div class="uPair"><div><b>99.1</b><em>°F</em><small>Measured just now</small></div></div></div>`;
- if(k==='saved'||k==='hist'){const rows=k==='saved'?[['6:11 AM','99.1°F']]:[['12:30 PM','98.7°F'],['6:11 AM','99.1°F']];return `<div class="amod uSm" aria-label="Temperature readings saved to the profile">${H(k==='saved'?'Saved to Theo':'Today','tick')}<div class="uList">${rows.map(([t,v])=>`<div><span>${t}</span><b>${v}</b></div>`).join('')}</div></div>`}
- if(k==='chart')return `<div class="amod aTemp uSm" aria-label="Temperature history chart">${H('Temperature history','chart')}<svg class="amChart" viewBox="0 0 300 120" aria-hidden="true"><g class="ax"><line x1="0" y1="104" x2="300" y2="104"/></g><path class="ln" d="M20 70 L70 52 L120 60 L170 44 L220 58 L270 66"/><g class="dt"><circle cx="20" cy="70" r="4"/><circle cx="70" cy="52" r="4"/><circle cx="120" cy="60" r="4"/><circle cx="170" cy="44" r="4"/><circle cx="220" cy="58" r="4"/><circle cx="270" cy="66" r="4"/></g><g class="ax xl"><text x="8" y="118">Mon</text><text x="60" y="118">Tue</text><text x="108" y="118">Wed</text><text x="160" y="118">Thu</text><text x="210" y="118">Fri</text><text x="260" y="118">Sat</text></g></svg></div>`;
- return ''}
-function pdpNight(){const sec=document.getElementById('pNight');if(!sec)return;const tl=sec.querySelector('.pTl');if(innerWidth<900){tl.style.setProperty('--p',1);sec.querySelectorAll('.pTl .st').forEach(x=>{x.classList.add('on');x.classList.remove('done');const u=x.querySelector('.stUi');if(u&&u.getBoundingClientRect().top<innerHeight*.85)u.classList.add('in')});return}const r=sec.getBoundingClientRect();const range=sec.offsetHeight-innerHeight;const p=clamp(-r.top/range,0,1);const n=sec.querySelectorAll('.pTl .st').length;const idx=Math.min(n-1,Math.floor(p*n*0.999+0.0001));tl.style.setProperty('--p',Math.min(1,(idx+ Math.min(1,(p*n-idx)))/n));sec.querySelectorAll('.pTl .st').forEach((x,i)=>{x.classList.toggle('on',i===idx);x.classList.toggle('done',i<idx);if(i<=idx)x.querySelector('.stUi')?.classList.add('in')})}
+const UIK={'dream-sock':['g:uig_readings.webp:Live health readings, all readings normal','i:st_bsy.webp:Base Station glowing yellow','i:st_read.webp:Theo is sleeping soundly, all readings are normal','g:st_morn.webp:Morning Report, a restful night'],'dream-sight':['i:ui_sight.webp:Live view with two-way talk','i:st_cry.webp:Notification, Dream Sight crying detected','','i:st_room.webp:Room temperature and humidity'],'dream-duo':['i:ui_sight.webp:Live view','i:st_cry.webp:Notification, Dream Sight crying detected','i:st_read.webp:Theo is sleeping soundly, all readings are normal','g:st_morn.webp:Morning Report, a restful night'],'smart-thermometer':['i:st_tsync.webp:Notification, new temperature reading 98.6°F','i:st_tmem.webp:Readings synced to the profile','','g:uig_temp.webp:Temperature history chart']};
+function stUi(k){if(!k)return '';const [t,f,alt]=k.split(':');return `<div class="uCard ${t==='g'?'uG':'uI'}"><img src="assets/${f}" alt="${alt}" loading="lazy"></div>`}
+function pdpNight(){const sec=document.getElementById('pNight');if(!sec)return;const tl=sec.querySelector('.pTl');if(innerWidth<900){tl.style.setProperty('--p',1);sec.querySelectorAll('.pTl .st').forEach(x=>{x.classList.add('on');x.classList.remove('done');const u=x.querySelector('.stUi');if(u){const t=u.getBoundingClientRect().top;u.classList.toggle('in',t<innerHeight*.82)}});return}const r=sec.getBoundingClientRect();const range=sec.offsetHeight-innerHeight;const p=clamp(-r.top/range,0,1);const n=sec.querySelectorAll('.pTl .st').length;const idx=Math.min(n-1,Math.floor(p*n*0.999+0.0001));tl.style.setProperty('--p',Math.min(1,(idx+ Math.min(1,(p*n-idx)))/n));sec.querySelectorAll('.pTl .st').forEach((x,i)=>{x.classList.toggle('on',i===idx);x.classList.toggle('done',i<idx);const u=x.querySelector('.stUi');if(u)u.classList.toggle('in',p*n>i+.3)})}
 /* ===== /PDPs ===== */
 
 function render(r){closeMega();if(PDPS[r]){if(PDPK!==r){pdpCol=0;pdpImg=0;pdpOpt='one'}PDPK=r;r='home'}else PDPK=null;document.body.classList.toggle('pdpOn',!!PDPK);if(PDPK)renderPdp(PDPK);route=r;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===r));J.classList.toggle('on',r==='join');document.body.classList.remove('mscrolled');
@@ -2910,8 +2859,8 @@ const routeFromHash=()=>{const h=location.hash.slice(1);return['membership','joi
 render(routeFromHash()==='join'?'home':routeFromHash());
 /* V3: counters and live ticks on the Owlet One page */
 (()=>{const run=m=>{m.querySelectorAll('[data-to]').forEach(e=>{if(e._d)return;e._d=1;const to=+e.dataset.to,dec=+(e.dataset.dec||0),fr=e.dataset.from!=null?+e.dataset.from:0,t0=performance.now(),D=1600;const f=t=>{const k=Math.min(1,(t-t0)/D),v=fr+(to-fr)*(1-Math.pow(1-k,3));e.textContent=v.toFixed(dec);if(k<1)requestAnimationFrame(f)};e.textContent=fr.toFixed(dec);requestAnimationFrame(f)})};
- const mo=new MutationObserver(ms=>ms.forEach(x=>{const m=x.target;if(m.classList.contains('in'))run(m)}));document.querySelectorAll('#membership .media').forEach(m=>{mo.observe(m,{attributes:true,attributeFilter:['class']});if(m.classList.contains('in'))run(m)});
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{document.querySelectorAll('[data-tick]').forEach(b=>{if(!b.closest('.media.in'))return;const [lo,hi]=b.dataset.tick.split(',').map(Number);const v=lo+Math.floor(Math.random()*(hi-lo+1));if(+b.textContent===v)return;b.classList.add('tk');setTimeout(()=>{b.textContent=v;b.classList.remove('tk')},350)})},2200)})();
+ const amIO=new IntersectionObserver(es=>es.forEach(x=>{const m=x.target;if(x.isIntersecting){if(!m.classList.contains('amOn')){m.classList.add('amOn');run(m)}}else{m.classList.remove('amOn');m.querySelectorAll('[data-to]').forEach(e=>{e._d=0})}}),{threshold:.35});document.querySelectorAll('#membership .media').forEach(m=>{if(m.querySelector('.amod'))amIO.observe(m)});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{document.querySelectorAll('[data-tick]').forEach(b=>{if(!b.closest('.media.amOn'))return;const [lo,hi]=b.dataset.tick.split(',').map(Number);const v=lo+Math.floor(Math.random()*(hi-lo+1));if(+b.textContent===v)return;b.classList.add('tk');setTimeout(()=>{b.textContent=v;b.classList.remove('tk')},350)})},2200)})();
 
 /* ===== MOBILE layer ===== */
 (()=>{
