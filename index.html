@@ -2119,6 +2119,10 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
 @media(max-width:760px){#pdp .pStages .psTop .psCta{margin-left:0!important;padding-left:0!important;transform:none!important;align-items:flex-start!important;text-align:left!important;width:100%}}
 @media(max-width:860px){.fMob{box-shadow:0 80px 0 #3B7C74,0 1px 0 #3B7C74!important;position:relative}.fImg,.fImg .gut{border-bottom:0!important;box-shadow:none!important}}
 @media(max-width:860px){:root{padding-bottom:0!important}.fMob{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-width:760px){
+#home .fan .scr{scroll-snap-align:start!important;--p:0;transition:transform 1s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*90ms)!important;transform:translateX(calc((1 - var(--p)) * var(--tx,0%)))!important;will-change:transform}
+#home .fan.fin .scr{--p:1}
+}
 </style>
 
 
@@ -2788,18 +2792,19 @@ const _rp=renderPdp;renderPdp=function(k){_rp(k);requestAnimationFrame(mobPdp)};
 /* checkout: the headline leads, then the order, then the form */
 {const _cs=cjShow;cjShow=function(n){_cs(n);if(innerWidth<=1024&&n===5){const co=CJ.querySelector('.cjCo'),h=co&&co.querySelector('.cjForm h1');if(h)co.prepend(h)}}}
 document.querySelectorAll('#home .choice span').forEach(s=>{s.innerHTML=s.textContent.replace(/^For a baby /,'For a baby <br class="mbr">')});
-/* fan rail: the screens fan out with the scroll (and fold back up), then drift through on their own until touched */
-(()=>{const f=document.getElementById('fan');if(!f)return;let user=false,timer=0,i=0,on=false;
+/* fan rail: the screens fan out once as the section arrives, then drift through on their own until touched */
+(()=>{const f=document.getElementById('fan');if(!f)return;let user=false,timer=0,i=0,on=false,vis=false;
+ [...f.children].forEach((c,k)=>c.style.setProperty('--i',k));
  const halt=()=>{clearInterval(timer);timer=0;on=false};
- const home=()=>{i=0;f.scrollTo({left:0,behavior:'auto'})};
+ const home=()=>{i=0;const sn=f.style.scrollSnapType;f.style.scrollSnapType='none';f.scrollLeft=0;requestAnimationFrame(()=>{f.style.scrollSnapType=sn})};
  const stop=()=>{user=true;halt()};['touchstart','pointerdown','wheel'].forEach(e=>f.addEventListener(e,stop,{passive:true}));
- const step=()=>{if(user||!isM())return halt();const k=[...f.children];const max=f.scrollWidth-f.clientWidth;i=(i+1)%k.length;let x=k[i].offsetLeft-k[0].offsetLeft;if(x>max-2&&i!==0&&f.scrollLeft>=max-2){i=0;x=0}f.scrollTo({left:Math.min(x,max),behavior:'smooth'})};
- const tick=()=>{if(!isM()||route!=='home'){halt();return}const r=f.getBoundingClientRect();const p=clamp((innerHeight-r.top)/(innerHeight*.75),0,1);f.style.setProperty('--p',smooth(p).toFixed(3));
-  const vis=r.bottom>0&&r.top<innerHeight;
-  if(!vis){if(on||f.scrollLeft)halt(),home();user=false;return}
-  if(p<1){if(on)halt();if(!user&&f.scrollLeft)home();return}
-  if(!on&&!user){on=true;clearInterval(timer);timer=setInterval(step,2600)}};
- addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);addEventListener('hashchange',()=>{halt();home();user=false});setTimeout(tick,300)})();
+ const step=()=>{if(user||!vis||!isM())return halt();const k=[...f.children];const max=f.scrollWidth-f.clientWidth;i=(i+1)%k.length;let x=k[i].offsetLeft-k[0].offsetLeft;if(x>max+2){i=0;x=0}f.scrollTo({left:Math.min(x,max),behavior:'smooth'})};
+ const io=new IntersectionObserver(es=>{for(const e of es){vis=e.intersectionRatio>=.5;
+   if(e.intersectionRatio>=.3&&isM())f.classList.add('fin');
+   if(vis&&!on&&!user&&isM()){on=true;clearTimeout(f._t);f._t=setTimeout(()=>{if(vis&&!user){clearInterval(timer);timer=setInterval(step,2800)}else on=false},1600)}
+   if(!e.isIntersecting){clearTimeout(f._t);halt();home();user=false}}},{threshold:[0,.3,.5,.8]});
+ io.observe(f);
+ addEventListener('hashchange',()=>{halt();home();user=false;f.classList.remove('fin')})})();
 /* stage picker follows along: the active stage slides toward the centre */
 {const st=document.getElementById('stage');let last='';if(st)new MutationObserver(()=>{const b=st.querySelector('button.on');if(!b||b.dataset.ch===last||!isM())return;last=b.dataset.ch;st.scrollTo({left:b.offsetLeft-(st.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}).observe(st,{subtree:true,attributes:true,attributeFilter:['class']})}
 {let fb=false;addEventListener('scroll',()=>{if(!isM())return;const de=document.documentElement;const b=scrollY+innerHeight>=de.scrollHeight-2;if(b!==fb){fb=b;de.style.backgroundColor=b?'#3B7C74':''}},{passive:true})}
