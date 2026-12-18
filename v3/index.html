@@ -1700,6 +1700,13 @@ html body #cj .cjB .bnd .pr{margin-top:auto!important;padding-top:18px}
 /* welcome rows: every label starts on one left edge; the app icon nests into the padding */
 .cjWel .cjRow .ic{width:24px!important;flex:none!important;display:flex!important;align-items:center;justify-content:center}
 .cjWel .cjRow .ic img{width:28px!important;height:28px!important;max-width:none;margin:0 -5px 0 1px;border-radius:24%}
+
+/* two-line prices: the button sits on the baseline of the last line */
+#membership .prod .mPr>.cta,#cj .prod .mPr>.ck{top:auto!important;bottom:7.7px!important;margin:0!important}
+/* stage cards: check on the baseline of the subline, in from the edge */
+#cj .cjCard .lab{align-items:flex-end!important;padding-right:10px!important}
+#cj .cjCard .ck{position:static!important;right:auto!important;bottom:auto!important;margin:0 0 8.3px 0!important}
+@media(max-width:860px){#cj .cjCard .ck{margin-bottom:4.3px!important}}
 /* V3 r3 */
 .cares{-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 .tr.q{border:0!important}
