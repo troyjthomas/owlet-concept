@@ -113,7 +113,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .prod{display:block}
 .prod .ph{border-radius:24px;background:#fff;aspect-ratio:1;overflow:hidden;display:grid;place-items:center}
 .prod .ph img{width:86%;transition:transform 1.2s var(--ease)}
-.prod:hover .ph img{transform:scale(1.045)}
+.prod:hover .ph>img{transform:scale(1.045)}
 .prod h3{font:400 32px/1.1 var(--serif);letter-spacing:-.03em;margin:24px 0 6px}
 .prod p{margin:0 0 14px;color:var(--ink2)}
 @media(max-width:860px){.products{grid-template-columns:1fr}}
@@ -1425,7 +1425,7 @@ a:hover>.cta,.bnd:hover>.cta{transform:translateX(3px)}
 
 /* card continuity: one family for home products and Owlet One bundles */
 :is(#home,#membership) .prod .ph,.prod .ph{background:#F3EFE9!important}
-:is(#home,#membership) .prod .ph img{mix-blend-mode:multiply}
+#home .prod .ph>img{mix-blend-mode:multiply}
 .bnd .bt{padding:22px 14px 0}
 .bnd .bt>b{font:400 32px/1.1 var(--serif);letter-spacing:-.03em}
 .bnd .with{font-size:16px;margin-top:6px;color:var(--ink2)}
@@ -1463,7 +1463,7 @@ a:hover>.cta,.bnd:hover>.cta{transform:translateX(3px)}
 #membership .prod .ph{aspect-ratio:4/3!important}
 #membership .prod .ph .lk{width:100%;height:100%;border-radius:0;transition:transform 1.2s var(--ease)}
 #membership .prod:hover .ph .lk{transform:scale(1.045)}
-#membership .prod .ph .lk img{width:auto!important}
+#membership .prod .ph .lk img{width:auto!important;mix-blend-mode:normal!important}
 .uCard,.uCard .amod,.uCard img{border-radius:20px}
 
 /* night timeline: iOS notification, Owlet Dream */
