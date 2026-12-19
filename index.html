@@ -1498,13 +1498,27 @@ html body #cj .cjStep h1{margin-bottom:8px!important}
 .cjMomC p{color:#33494C}
 .cjTag{background:rgba(255,255,255,.66)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 /* letter CTA: fades in after the last line */
-.ltrCta{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:40px;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease)}
+.ltrCta{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:40px;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease)}
 .ltrCta.on{opacity:1;filter:none;transform:none}
-.ltrCta .btn{background:#F4F0EA;color:var(--deep)}
-.ltrCta .link{color:#fff}
+.ltrCta .btn{min-width:240px;justify-content:center}
 /* morning report: fully rounded bars */
 .amRows i{border-radius:99px!important}
 .amStage i:first-child{border-radius:99px 0 0 99px}.amStage i:last-child{border-radius:0 99px 99px 0}
+/* one interaction model for every CTA: a soft lift on hover, a small press on click */
+.btn,.bShop{transition:background .4s var(--ease),color .3s,box-shadow .4s var(--ease),translate .35s var(--ease),scale .18s var(--ease)!important}
+@media(hover:hover){.btn:hover,.bShop:hover{translate:0 -2px;box-shadow:0 10px 24px rgba(15,43,46,.16)}
+.btn.ghostL:hover{background:rgba(255,255,255,.08);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.btn.ghost:hover{box-shadow:0 10px 24px rgba(15,43,46,.10)}}
+.btn:active,.bShop:active{transform:none!important;scale:.97;translate:0 0;transition-duration:.12s!important}
+.choice:active,.prod:active,.cjCard:active,.mFeat:active,.cjBtn:active{scale:.985;transition:scale .15s var(--ease)}
+.cjBtn:active{scale:.97}
+/* no sticky CTA bars on mobile */
+#mobDock{display:none!important}
+/* join welcome: pill blur works once the entrance animation lets go, stronger scrim reaching higher */
+.cjMomC{animation-fill-mode:backwards!important}
+.cjMomC::before{inset:-200px -10vw -80px!important;background:radial-gradient(ellipse 62% 66% at 50% 50%,rgba(244,249,246,.95),rgba(244,249,246,.78) 50%,rgba(244,249,246,0) 84%)!important}
+.cjMom:not(.B) .cjMomC::before{background:none!important}
+.cjMomC h1 .dim{opacity:.78}
 /* live readings: icons centred on the big numbers */
 .amR>div{position:relative;display:block!important;padding-left:36px}
 .amR .amI{position:absolute;left:0;top:5px;margin:0!important}
@@ -2865,7 +2879,7 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
     <p class="l1">Maybe you’ve been up<br class="mb"> with them since three.</p>
     <p class="l1">Wherever you are,<br class="mb"> we’re here to support you.</p>
     <p class="l1">That support keeps<br class="mb"> growing as they do.</p>
-    <div class="ltrCta"><a class="btn dark" href="#join" data-go="join">Join Owlet One</a><a class="link" href="#included" data-ch="included">See what’s included <i data-ic="arrow"></i></a></div>
+    <div class="ltrCta"><a class="btn light" href="#join" data-go="join">Join Owlet One</a><a class="btn ghostL" href="#included" data-ch="included">See what’s included</a></div>
   </div></div></div>
 
   <div class="stageWrap" id="stageWrap"><div class="stage" id="stage"><span class="pill" id="pill"></span>
