@@ -1727,6 +1727,9 @@ html body #cj .cjB .bnd .pr{margin-top:auto!important;padding-top:18px}
 html.privW .tile.wide.priv{background:#FFFFFF}
 .tile.wide.priv .wI em{color:rgba(16,40,43,.68)}
 .tile.wide.priv .wI .ck{background:none;color:#10282B}
+/* letter R2: three lines, no scroll, plays straight through */
+.letterSec{height:auto!important}.letterPin{position:relative!important;min-height:100svh}
+.letterBody p.lEnd{margin-top:46px!important}
 </style>
 <style id="mobCss">.tile.app .apS{border-radius:0!important;overflow:visible!important}
 .cjBn .bnHd{display:flex!important;justify-content:space-between;align-items:baseline;gap:12px;padding-right:8px}
@@ -2753,11 +2756,11 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
 
   <div id="mflow">
   <div class="letterSec" id="letter"><div class="letterPin gut"><div class="letterBody" id="letterBody"><div class="o1Mark" data-o1 aria-label="Owlet One" role="img"></div><div class="o1Kick">The Owlet membership</div>
-    <p class="l1">To the parent reading this,</p>
-    <p class="l1">maybe you’ve been up since three.</p>
-    <p class="l2">You’re doing more than you know.</p>
-    <p class="l2">Owlet One is how we show up for all&nbsp;of&nbsp;it.</p>
-  </div><div class="letterHint">Scroll</div></div></div>
+    <p class="l1">Maybe you found out this morning.</p>
+    <p class="l1">Maybe you’ve been up with them since&nbsp;three.</p>
+    <p class="l1 lEnd">Wherever you are, we’re here to support&nbsp;you.</p>
+    <p class="l1">And with Owlet One, that support keeps growing as they&nbsp;do.</p>
+  </div></div></div>
 
   <div class="stageWrap" id="stageWrap"><div class="stage" id="stage"><span class="pill" id="pill"></span>
       <button data-ch="prep">Preparing</button><button data-ch="night">Night one</button><button data-ch="months">First months</button><button data-ch="year">First year</button><button data-ch="beyond">Beyond</button></div></div>
@@ -2926,8 +2929,8 @@ let letterPlayed=false,letterTimers=[],l1Done=false;const LB=document.getElement
 const l1w=()=>[...LB.querySelectorAll('p.l1 .w')],l2w=()=>[...LB.querySelectorAll('p.l2 .w')];
 function playLetter(){letterTimers.forEach(clearTimeout);letterTimers=[];l1Done=false;LB.classList.remove('ghost');LS.classList.remove('done');LB.querySelectorAll('.w').forEach(w=>w.classList.remove('on'));
  if(reduce){LB.querySelectorAll('.w').forEach(w=>w.classList.add('on'));l1Done=true;return}
- LS.classList.remove('l1done','ghosted');let t=600;LB.querySelectorAll('p.l1').forEach((p,pi)=>{p.querySelectorAll('.w').forEach((w,i)=>{letterTimers.push(setTimeout(()=>w.classList.add('on'),t));t+=170});t+=pi===2?0:1700});
- t+=1600;letterTimers.push(setTimeout(()=>{l1Done=true;LS.classList.add('l1done');fillLetter()},t));letterPlayed=true}
+ LS.classList.remove('l1done','ghosted');let t=600;LB.querySelectorAll('p.l1').forEach((p,pi)=>{p.querySelectorAll('.w').forEach((w,i)=>{letterTimers.push(setTimeout(()=>w.classList.add('on'),t));t+=170});t+=pi===1?2300:1500});
+ t+=200;letterTimers.push(setTimeout(()=>{l1Done=true;LS.classList.add('l1done');fillLetter()},t));letterPlayed=true}
 function finishL1(){if(l1Done)return;letterTimers.forEach(clearTimeout);l1w().forEach(w=>w.classList.add('on'));l1Done=true;LS.classList.add('l1done')}
 function fillLetter(){if(route!=='membership')return;const r=LS.getBoundingClientRect();const range=LS.offsetHeight-innerHeight;const p=clamp(-r.top/range,0,1);if(p>.015)finishL1();if(!l1Done)return;if(p>.02&&!LB.classList.contains('ghost')){LB.classList.add('ghost');LS.classList.add('ghosted')}if(!LB.classList.contains('ghost'))return;const ws=l2w(),n=ws.length;const q=clamp((p-.07)/.7,0,1);ws.forEach((w,i)=>w.classList.toggle('on',q*n>i+.2));LS.classList.toggle('done',p>.8);
 }
