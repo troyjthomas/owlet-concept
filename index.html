@@ -1457,19 +1457,12 @@ html body #cj .prod .mPr{margin-top:auto!important;padding-top:14px}}
 /* laptop pass: on shorter desktop screens (14-inch laptops) headlines and section spacing come down a step */
 @media(min-width:900px) and (max-height:1000px){
 :is(#home,#membership,#pdp,#cj) :is(h1,h2):not(.amod *):not(.uCard *):not(.pNh h2){zoom:.84}
-.sec{padding-block:clamp(60px,6.5vw,100px)}
-.pGlass,.pBento,.pFeats{padding-top:clamp(44px,4.5vw,68px)}
-.pFeats{gap:clamp(32px,4vw,64px)}
-.pCmp{padding-block:clamp(52px,5.5vw,84px)}
 .heroCard{height:calc(100svh - 230px);min-height:480px}
 .heroCopy p{font-size:18px;margin-bottom:26px}
 }
 /* 12-inch laptop pass: a further step down on desktop screens 820px tall or shorter */
 @media(min-width:900px) and (max-height:1000px){
 :is(#home,#membership,#pdp,#cj) :is(h1,h2):not(.amod *):not(.uCard *):not(.pNh h2){zoom:.76}
-.sec{padding-block:clamp(48px,5vw,80px)}
-.pGlass,.pBento,.pFeats{padding-top:clamp(36px,3.6vw,56px)}
-.pCmp{padding-block:clamp(44px,4.5vw,68px)}
 .heroCard{height:calc(100svh - 205px);min-height:440px}
 .heroCopy p{font-size:17px;margin-bottom:22px}
 .pBuy{zoom:.9}
@@ -1492,6 +1485,26 @@ html body #cj .cjStep h1{margin-bottom:8px!important}
 .cares .k,.o1Kick{text-transform:none!important;letter-spacing:0!important}
 .o1Kick{font-size:15px!important}
 .sticky .stT{display:block;text-wrap:pretty}
+/* final spacing pass: more air between sections */
+.pBento{padding-top:clamp(80px,9vw,140px)!important}
+.pFeats{gap:clamp(72px,8vw,132px)!important;padding-top:clamp(80px,9vw,140px)!important}
+.pCmp{padding-top:clamp(90px,10vw,150px)!important}
+.fanSec .fan{margin-top:clamp(28px,3vw,48px)!important}
+/* join welcome: stronger read over the photo, progressive blur behind the copy, frosted stage pill */
+.cjMomC{isolation:isolate}
+.cjMomC::before{content:"";position:absolute;z-index:-1;inset:-60px -10vw -70px;pointer-events:none;background:radial-gradient(ellipse 60% 62% at 50% 52%,rgba(244,249,246,.9),rgba(244,249,246,.62) 55%,rgba(244,249,246,0) 82%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:radial-gradient(ellipse 62% 64% at 50% 52%,#000 42%,transparent 80%);mask:radial-gradient(ellipse 62% 64% at 50% 52%,#000 42%,transparent 80%)}
+.cjMom:not(.B) .cjMomC::before{inset:-60px -4vw -70px -8vw;background:none}
+.cjMomC h1 .dim{opacity:.68}
+.cjMomC p{color:#33494C}
+.cjTag{background:rgba(255,255,255,.66)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+/* letter CTA: fades in after the last line */
+.ltrCta{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:40px;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease)}
+.ltrCta.on{opacity:1;filter:none;transform:none}
+.ltrCta .btn{background:#F4F0EA;color:var(--deep)}
+.ltrCta .link{color:#fff}
+/* morning report: fully rounded bars */
+.amRows i{border-radius:99px!important}
+.amStage i:first-child{border-radius:99px 0 0 99px}.amStage i:last-child{border-radius:0 99px 99px 0}
 /* live readings: icons centred on the big numbers */
 .amR>div{position:relative;display:block!important;padding-left:36px}
 .amR .amI{position:absolute;left:0;top:5px;margin:0!important}
@@ -1811,7 +1824,7 @@ html body #membership .inclHead .inclSub{text-align:left;margin:0 0 32px!importa
 @media(max-width:700px){html body #membership .moment.amWrap{width:min(340px,90%)!important;padding:0!important;overflow:visible!important;margin:-64px 0 0 14px!important}
 html body #membership .moment.amWrap::after{display:none!important}
 html body #membership .moment.amWrap>.amod{width:100%!important;box-sizing:border-box;box-shadow:0 16px 34px rgba(0,0,0,.24)!important}}
-:root{padding-bottom:0!important;background:var(--sand)}body{background-color:var(--sand)}body.rtM{background-color:transparent}.mbg{bottom:auto!important;height:100vh;height:100lvh}
+:root{padding-bottom:0!important;background:var(--sand)}body{background-color:var(--sand)}body.rtM{background-color:transparent}.mbg{bottom:auto!important;height:100vh;height:100lvh;transition:none!important;transform:translateZ(0);backface-visibility:hidden}
 @media(max-width:700px){html body #membership .letterBody br.mb{display:inline}
 html body #membership .letterBody p{font-size:clamp(25px,7.4vw,32px)!important;line-height:1.18!important;margin:0 auto 22px!important;text-wrap:wrap!important}
 html body #membership .letterBody .o1Kick{margin-bottom:30px}}
@@ -2732,6 +2745,11 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
 #pdp .tile.wide.priv .wI{justify-items:start}
 #pdp .tile.wide.priv .wI span{align-items:flex-start;text-align:left}
 @media(max-width:860px){#pdp .tile.wide.priv{text-align:center;justify-items:center}#pdp .tile.wide.priv .wI{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;justify-items:center}#pdp .tile.wide.priv .wI span{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:4px}}
+
+/* sticky CTA moves from the bottom to just under the nav, so nothing is pinned near Safari's bottom toolbar */
+#mobDock{top:calc(env(safe-area-inset-top,0px) + 62px)!important;bottom:auto!important;transform:translateY(-14px)!important;--dockH:56px}
+#mobDock.on{transform:none!important}
+#mobDock .btn{height:42px!important}
 </style>
 
 
@@ -2767,7 +2785,7 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
     </div>
   </div>
 
-  <section class="sec gut"><div class="wrap">
+  <section class="sec gut" style="padding-top:clamp(110px,12vw,180px)"><div class="wrap">
     <div class="secHead"><h2 class="serif" data-words>It starts with safer sleep.<br><span class="dim">The rest grows with you.</span></h2><a class="link" href="#" data-dead data-rv>Shop all <i data-ic="arrow"></i></a></div>
     <div class="products">
       <a class="prod" href="#home" data-rv><div class="ph"><img src="assets/product_sock.webp" alt="Dream Sock with the Owlet Dream app" loading="lazy"></div><h3>Dream Sock®</h3><p>Live readings while they sleep.</p><span class="cta" aria-hidden="true"><i data-ic="arrow"></i></span></a>
@@ -2776,7 +2794,7 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
     </div>
   </div></section>
 
-  <section class="sec fanSec gut" style="padding-top:0"><div class="wrap">
+  <section class="sec fanSec gut" style="padding-top:clamp(72px,9vw,140px)"><div class="wrap">
     <div class="center"><h2 class="serif" data-words>Real-time readings.<br><span class="dim">Insights over time.</span></h2>
       <p data-rv><a class="btn dark" href="#dream-sock" data-go="dream-sock">Shop Dream Sock</a><a class="btn ghost" href="#dream-sock" data-go="dream-sock" data-to="pNight">See how it works</a></p></div>
     <div class="fan" id="fan">
@@ -2847,6 +2865,7 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
     <p class="l1">Maybe you’ve been up<br class="mb"> with them since three.</p>
     <p class="l1">Wherever you are,<br class="mb"> we’re here to support you.</p>
     <p class="l1">That support keeps<br class="mb"> growing as they do.</p>
+    <div class="ltrCta"><a class="btn dark" href="#join" data-go="join">Join Owlet One</a><a class="link" href="#included" data-ch="included">See what’s included <i data-ic="arrow"></i></a></div>
   </div></div></div>
 
   <div class="stageWrap" id="stageWrap"><div class="stage" id="stage"><span class="pill" id="pill"></span>
@@ -3015,10 +3034,10 @@ const stuckIO=new IntersectionObserver(([e])=>stage.classList.toggle('stuck',!e.
 let letterPlayed=false,letterTimers=[],l1Done=false;const LB=document.getElementById('letterBody'),LS=document.getElementById('letter');
 const l1w=()=>[...LB.querySelectorAll('p.l1 .w')],l2w=()=>[...LB.querySelectorAll('p.l2 .w')];
 function playLetter(){letterTimers.forEach(clearTimeout);letterTimers=[];l1Done=false;LB.classList.remove('ghost');LS.classList.remove('done');LB.querySelectorAll('.w').forEach(w=>w.classList.remove('on'));
- if(reduce){LB.querySelectorAll('.w').forEach(w=>w.classList.add('on'));l1Done=true;return}
+ if(reduce){LB.querySelectorAll('.w').forEach(w=>w.classList.add('on'));l1Done=true;document.querySelector(".ltrCta")?.classList.add("on");return}
  LS.classList.remove('l1done','ghosted');let t=600;LB.querySelectorAll('p.l1').forEach((p,pi)=>{p.querySelectorAll('.w').forEach((w,i)=>{letterTimers.push(setTimeout(()=>w.classList.add('on'),t));t+=170});t+=1500});
- t+=200;letterTimers.push(setTimeout(()=>{l1Done=true;LS.classList.add('l1done');fillLetter()},t));letterPlayed=true}
-function finishL1(){if(l1Done)return;letterTimers.forEach(clearTimeout);l1w().forEach(w=>w.classList.add('on'));l1Done=true;LS.classList.add('l1done')}
+ t+=200;letterTimers.push(setTimeout(()=>{l1Done=true;document.querySelector(".ltrCta")?.classList.add("on");LS.classList.add('l1done');fillLetter()},t));letterPlayed=true}
+function finishL1(){if(l1Done)return;letterTimers.forEach(clearTimeout);l1w().forEach(w=>w.classList.add('on'));l1Done=true;document.querySelector(".ltrCta")?.classList.add("on");LS.classList.add('l1done')}
 function fillLetter(){if(route!=='membership')return;const r=LS.getBoundingClientRect();const range=LS.offsetHeight-innerHeight;const p=clamp(-r.top/range,0,1);if(p>.015)finishL1();if(!l1Done)return;if(p>.02&&!LB.classList.contains('ghost')){LB.classList.add('ghost');LS.classList.add('ghosted')}if(!LB.classList.contains('ghost'))return;const ws=l2w(),n=ws.length;const q=clamp((p-.07)/.7,0,1);ws.forEach((w,i)=>w.classList.toggle('on',q*n>i+.2));LS.classList.toggle('done',p>.8);
 }
 
@@ -3275,7 +3294,7 @@ function render(r){closeMega();if(PDPS[r]){if(PDPK!==r){pdpCol=0;pdpImg=0;pdpOpt
   if(r==='join'){document.body.style.overflow='hidden';showJoin(joinStart);if(!hinted){hinted=true;setTimeout(()=>hint.classList.add('show'),900);setTimeout(()=>hint.classList.remove('show'),5200)}return}
   document.body.style.overflow='';scrollTo(0,0);const v=document.getElementById(r);collectPar(v);observeAll(v);
   if(r==='home'){requestAnimationFrame(()=>{document.body.classList.add('loaded');v.querySelectorAll('[data-now]').forEach(h=>setTimeout(()=>h.classList.add('in'),250));layoutFan()});const vid=document.getElementById('heroVid');vid.play?.().catch(()=>{})}
-  if(r==='membership'){requestAnimationFrame(()=>{ANCH=anchors();paintBg();toneBurst();stage.classList.add('show');if(pendingCh){LB.querySelectorAll('.w').forEach(w=>w.classList.add('on'));l1Done=true;LB.classList.add('ghost');LS.classList.add('l1done','ghosted');setTimeout(jumpCh,350)}else playLetter();spy()})}
+  if(r==='membership'){requestAnimationFrame(()=>{ANCH=anchors();paintBg();toneBurst();stage.classList.add('show');if(pendingCh){LB.querySelectorAll('.w').forEach(w=>w.classList.add('on'));l1Done=true;document.querySelector(".ltrCta")?.classList.add("on");LB.classList.add('ghost');LS.classList.add('l1done','ghosted');setTimeout(jumpCh,350)}else playLetter();spy()})}
   onScroll();setTimeout(()=>fixWraps(),60);setTimeout(ftGap,400);setTimeout(ftGap,1500);pdpBg()}
 function go(r,opts={}){if(opts.join)joinStart=opts.join;const target=r;if(location.hash!=='#'+target){history.pushState(null,'','#'+target)}transition(()=>render(target))}
 function transition(fn){const app=document.getElementById('app');if(reduce){fn();return}if(document.startViewTransition){document.startViewTransition(fn);return}app.classList.add('leaving');setTimeout(()=>{fn();requestAnimationFrame(()=>app.classList.remove('leaving'))},420)}
