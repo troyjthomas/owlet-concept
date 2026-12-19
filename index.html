@@ -2356,7 +2356,7 @@ body.pdpOn .nav .navCta{display:none!important}
 :is(#home,#membership,#cj) .products{padding-top:6px!important;padding-bottom:14px!important;gap:14px}
 :is(#home,#membership,#cj) .prod{flex:0 0 78%}
 /* fan: loose screens, no card behind them, bigger */
-#home .fan{scroll-snap-type:x mandatory;gap:18px!important;padding:14px var(--mg) 30px!important}
+#home .fan{scroll-snap-type:x proximity;gap:18px!important;padding:14px var(--mg) 30px!important}
 #home .scr{flex:0 0 66%!important;filter:none!important;transition:transform 1.1s var(--ease),opacity .8s;transform-origin:50% 100%}
 #home .scr img{box-shadow:0 24px 44px -22px rgba(15,43,46,.45)!important}
 #home .scr{transition:none!important;transform:translateX(calc((1 - var(--p,1)) * var(--tx,0%))) rotate(calc((1 - var(--p,1)) * var(--r,0deg)))!important;will-change:transform}
@@ -3209,7 +3209,7 @@ const routeFromHash=()=>{const h=location.hash.slice(1);return['membership','joi
 render(routeFromHash()==='join'?'home':routeFromHash());
 /* V3: counters and live ticks on the Owlet One page */
 (()=>{const run=m=>{m.querySelectorAll('[data-to]').forEach(e=>{if(e._d)return;e._d=1;const to=+e.dataset.to,dec=+(e.dataset.dec||0),fr=e.dataset.from!=null?+e.dataset.from:0,t0=performance.now(),D=1600;const f=t=>{const k=Math.min(1,(t-t0)/D),v=fr+(to-fr)*(1-Math.pow(1-k,3));e.textContent=v.toFixed(dec);if(k<1)requestAnimationFrame(f)};e.textContent=fr.toFixed(dec);requestAnimationFrame(f)})};
- const amIO=new IntersectionObserver(es=>es.forEach(x=>{const m=x.target;if(x.isIntersecting){if(!m.classList.contains('amOn')){m.classList.add('amOn');run(m)}}else{m.classList.remove('amOn');m.querySelectorAll('[data-to]').forEach(e=>{e._d=0})}}),{threshold:.35});document.querySelectorAll('#membership .media').forEach(m=>{if(m.querySelector('.amod'))amIO.observe(m)});
+ const amIO=new IntersectionObserver(es=>es.forEach(x=>{const m=x.target;if(x.isIntersecting){if(!m.classList.contains('amOn')){m.classList.add('amOn');run(m)}}else if(x.boundingClientRect.top>0){m.classList.remove('amOn');m.querySelectorAll('[data-to]').forEach(e=>{e._d=0})}}),{threshold:.35});document.querySelectorAll('#membership .media').forEach(m=>{if(m.querySelector('.amod'))amIO.observe(m)});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{document.querySelectorAll('[data-tick]').forEach((b,j)=>{if(!b.closest('.media.amOn,.stUi.in'))return;const [lo,hi]=b.dataset.tick.split(',').map(Number);const cur=+b.textContent;let v=lo+Math.floor(Math.random()*(hi-lo+1));if(v===cur)return;setTimeout(()=>{const st=v>cur?1:-1;let x=cur;const step=()=>{x+=st;b.textContent=x;if(x!==v)setTimeout(step,170)};step()},j%2?900:0)})},3200)})();
 
 {const bc=document.querySelector('.bCmpTg');if(bc)bc.addEventListener('click',()=>{const w=bc.closest('.bCmp');const o=!w.classList.contains('open');w.classList.toggle('open',o);bc.setAttribute('aria-expanded',o)})}
@@ -3353,6 +3353,19 @@ document.querySelectorAll('#home .choice span').forEach(s=>{s.innerHTML=s.textCo
 window.__mob={openMenu,closeMenu,updDock};window.__cj=cjShow;
 updDock();mobPdp();
 })();
+
+/* horizontal rails only move when the person moves them: iOS can re-snap a rail on its own when the page
+   scrolls vertically (the toolbar collapsing resizes the viewport), so any sideways change that didn't come
+   from a touch, wheel or drag is put back */
+(()=>{const sel='#home .fan,#home .products,#home .trellis,#membership .products,#membership .bnds';
+ const hook=r=>{if(r.dataset.railGuard)return;r.dataset.railGuard=1;let saved=r.scrollLeft,active=false,last=0;
+  const on=()=>{active=true;last=performance.now()},off=()=>{active=false;last=performance.now()};
+  r.addEventListener('touchstart',on,{passive:true});r.addEventListener('touchend',off,{passive:true});r.addEventListener('touchcancel',off,{passive:true});
+  r.addEventListener('pointerdown',on,{passive:true});addEventListener('pointerup',()=>{if(active)off()},{passive:true});
+  r.addEventListener('wheel',()=>{last=performance.now()},{passive:true});
+  r.addEventListener('focusin',()=>{last=performance.now()});
+  r.addEventListener('scroll',()=>{if(active||performance.now()-last<1600){saved=r.scrollLeft;return}if(Math.abs(r.scrollLeft-saved)>2){const s=r.style.scrollSnapType;r.style.scrollSnapType='none';r.scrollLeft=saved;requestAnimationFrame(()=>{r.style.scrollSnapType=s})}},{passive:true})};
+ const all=()=>document.querySelectorAll(sel).forEach(hook);all();addEventListener('hashchange',()=>setTimeout(all,600));setTimeout(all,1500)})();
 
 }
 </script>
