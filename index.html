@@ -1498,25 +1498,26 @@ html body #cj .cjStep h1{margin-bottom:8px!important}
 .cjMomC p{color:#33494C}
 .cjTag{background:rgba(255,255,255,.66)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 /* letter CTA: fades in after the last line */
-.ltrCta{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:40px;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease)}
+.ltrCta{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;width:max-content;margin:40px auto 0;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease)}
 .ltrCta.on{opacity:1;filter:none;transform:none}
-.ltrCta .btn{min-width:240px;justify-content:center}
+.ltrCta .btn{justify-content:center;padding:0 24px}
 /* morning report: fully rounded bars */
 .amRows i{border-radius:99px!important}
 .amStage i:first-child{border-radius:99px 0 0 99px}.amStage i:last-child{border-radius:0 99px 99px 0}
-/* one interaction model for every CTA: a soft lift on hover, a small press on click */
-.btn,.bShop{transition:background .4s var(--ease),color .3s,box-shadow .4s var(--ease),translate .35s var(--ease),scale .18s var(--ease)!important}
-@media(hover:hover){.btn:hover,.bShop:hover{translate:0 -2px;box-shadow:0 10px 24px rgba(15,43,46,.16)}
-.btn.ghostL:hover{background:rgba(255,255,255,.08);box-shadow:0 10px 24px rgba(0,0,0,.22)}
-.btn.ghost:hover{box-shadow:0 10px 24px rgba(15,43,46,.10)}}
-.btn:active,.bShop:active{transform:none!important;scale:.97;translate:0 0;transition-duration:.12s!important}
-.choice:active,.prod:active,.cjCard:active,.mFeat:active,.cjBtn:active{scale:.985;transition:scale .15s var(--ease)}
-.cjBtn:active{scale:.97}
+/* one interaction model for every CTA: a gentle lift on hover, a soft press on click */
+.btn,.bShop{transition:background .45s var(--ease),color .3s,box-shadow .5s var(--ease),translate .5s var(--ease),scale .35s cubic-bezier(.2,.8,.3,1)!important}
+@media(hover:hover){.btn:hover,.bShop:hover{translate:0 -1px;box-shadow:0 6px 18px rgba(15,43,46,.10)}
+.btn.ghostL:hover{background:rgba(255,255,255,.06);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.btn.ghost:hover{box-shadow:0 6px 18px rgba(15,43,46,.07)}}
+.btn:active,.bShop:active{transform:none!important;scale:.985;translate:0 0}
+.choice:active,.prod:active,.cjCard:active,.mFeat:active,.cjBtn:active{scale:.99;transition:scale .3s cubic-bezier(.2,.8,.3,1)}
+/* hero CTA arrives after the headline and subline */
+.heroCopy .btn{transition:opacity 1s var(--ease) 1.9s,transform 1s var(--ease) 1.9s,background .45s var(--ease),box-shadow .5s var(--ease),translate .5s var(--ease),scale .35s cubic-bezier(.2,.8,.3,1)!important}
 /* no sticky CTA bars on mobile */
 #mobDock{display:none!important}
 /* join welcome: pill blur works once the entrance animation lets go, stronger scrim reaching higher */
 .cjMomC{animation-fill-mode:backwards!important}
-.cjMomC::before{inset:-200px -10vw -80px!important;background:radial-gradient(ellipse 62% 66% at 50% 50%,rgba(244,249,246,.95),rgba(244,249,246,.78) 50%,rgba(244,249,246,0) 84%)!important}
+.cjMomC::before{inset:-40px 4vw -30px!important;border-radius:50%;background:rgba(244,249,246,.82)!important;filter:blur(56px);-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask:none!important;mask:none!important}
 .cjMom:not(.B) .cjMomC::before{background:none!important}
 .cjMomC h1 .dim{opacity:.78}
 /* live readings: icons centred on the big numbers */
