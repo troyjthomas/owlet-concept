@@ -1442,6 +1442,18 @@ a:hover>.cta,.bnd:hover>.cta{transform:translateX(3px)}
 @media(min-width:861px){html body #cj :is(.prod) .ph{aspect-ratio:16/8!important}
 html body #cj .prod .mPr{margin-top:auto!important;padding-top:14px}}
 @media(min-width:861px) and (max-height:1000px){html body #cj .prod .ph{aspect-ratio:16/7!important}}
+/* laptop screens (short viewports): the night timeline fits under the nav and buy bar */
+@media(min-width:900px) and (max-height:1000px){
+.pnPin{align-items:flex-start;padding-top:clamp(150px,19vh,175px);box-sizing:border-box}
+.pNh{margin-bottom:22px}
+.pNh h2{font-size:clamp(34px,3.4vw,50px)}
+.pTl{padding-top:26px}
+.pTl .tlI{width:38px;height:38px;margin-bottom:12px}.pTl .tlI svg{width:19px;height:19px}
+.pTl small{font-size:13px;margin-bottom:4px}
+.pTl .st>b,.pTl .st>div>b:first-child{font-size:clamp(22px,1.9vw,27px)!important;margin-bottom:6px!important}
+.pTl p{font-size:15px;line-height:1.45}
+.stUi{margin-top:22px!important;zoom:.86}
+}
 /* live readings: icons centred on the big numbers */
 .amR>div{position:relative;display:block!important;padding-left:36px}
 .amR .amI{position:absolute;left:0;top:5px;margin:0!important}
@@ -3128,7 +3140,7 @@ const PDPS={
   gal:['p2_sight_01.webp','p2_sight_05.webp','p2_sight_06.webp','p2_sight_07.webp','p2_sight_08.webp'],
   one:{k:1,t:'Dream Sock + Dream Sight',p:'$299',has:['Dream Sight™','Dream Sock®','Floor Stand','Smart Thermometer','Owlet360']},
   trust:[['ship','Free shipping'],['shield','1-year warranty','2-year warranty with Owlet One']],
-  glass:{img:'join_moment_care_a.webp',side:1,bg:'#22201d',m:22,t:'See and soothe<br><span class="dim">from anywhere.</span>',items:[['video','2K HD','Video with night vision and 4x zoom.'],['bell','Alerts','Cry, sound and motion, tuned to you.'],['chat','Two-way talk','Settle them with your voice.'],['thermo','Room sensors','Temperature and humidity.']]},
+  glass:{img:'join_moment_care_a.webp',side:1,ell:1,bg:'#22201d',m:22,t:'See and soothe<br><span class="dim">from anywhere.</span>',items:[['video','2K HD','Video with night vision and 4x zoom.'],['bell','Alerts','Cry, sound and motion, tuned to you.'],['chat','Two-way talk','Settle them with your voice.'],['thermo','Room sensors','Temperature and humidity.']]},
   bento:{t:'Everything you’ll see,',d:'day or night.',photo:'p2_sight_02.webp',tall:'chapter_Beyond.webp',stats:[['2K HD','Video with night vision and 4x digital zoom.'],['130°','A wide-angle lens that takes in the whole crib.']],wide:['list','Private by design.',[['256-bit encryption','Only people you invite can view.','lock'],['SGS Cybersecurity Mark','Independently verified.','shieldck'],['Enclosed cable guard','Pre-routed and ASTM-compliant.','plug']]]},
   night:{t:'One night, start to finish.',steps:[['7:15 PM','video','Lights out.','Night vision takes over. Check in from any room.'],['9:02 PM','bell','Crying detected.','A notification arrives before you’d hear it downstairs.'],['9:03 PM','chat','Your voice.','Two-way talk to settle them without opening the door.'],['3:00 AM','thermo','Room check.','Temperature and humidity, right on the live view.']]},
   feats:[['p2_sight_03.webp','Hear them. Answer them.','Cry, sound and motion alerts you can tune, and two-way talk to soothe them with your voice.'],
