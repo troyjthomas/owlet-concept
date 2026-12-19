@@ -1729,7 +1729,12 @@ html.privW .tile.wide.priv{background:#FFFFFF}
 .tile.wide.priv .wI .ck{background:none;color:#10282B}
 /* letter R2: three lines, no scroll, plays straight through */
 .letterSec{height:auto!important}.letterPin{position:relative!important;min-height:100svh}
-.letterBody p.lEnd{margin-top:46px!important}
+.letterBody br.mb{display:none}
+:root{padding-bottom:0!important;background:var(--sand)}body{background-color:transparent}.mbg{bottom:auto!important;height:100vh;height:100lvh}
+@media(max-width:700px){html body #membership .letterBody br.mb{display:inline}
+html body #membership .letterBody p{font-size:clamp(25px,7.4vw,32px)!important;line-height:1.18!important;margin:0 auto 22px!important;text-wrap:wrap!important}
+html body #membership .letterBody .o1Kick{margin-bottom:30px}}
+@media(max-width:700px) and (min-width:360px){html body #membership .letterBody p{white-space:nowrap}}
 @media(min-width:701px){html body .letterBody p{font-size:clamp(26px,2.6vw,40px)!important;max-width:none!important;white-space:nowrap}}
 </style>
 <style id="mobCss">.tile.app .apS{border-radius:0!important;overflow:visible!important}
@@ -2757,10 +2762,10 @@ body.navLite.navLite.navLite .mnav .logo{color:var(--deep)!important}
 
   <div id="mflow">
   <div class="letterSec" id="letter"><div class="letterPin gut"><div class="letterBody" id="letterBody"><div class="o1Mark" data-o1 aria-label="Owlet One" role="img"></div><div class="o1Kick">The Owlet membership</div>
-    <p class="l1">Maybe you found out this morning.</p>
-    <p class="l1">Maybe you’ve been up with them since&nbsp;three.</p>
-    <p class="l1 lEnd">Wherever you are, we’re here to support&nbsp;you.</p>
-    <p class="l1">And with Owlet One, that support keeps growing as they&nbsp;do.</p>
+    <p class="l1">Maybe you found out<br class="mb"> this morning.</p>
+    <p class="l1">Maybe you’ve been up<br class="mb"> with them since three.</p>
+    <p class="l1">Wherever you are,<br class="mb"> we’re here to support you.</p>
+    <p class="l1">And with Owlet One,<br class="mb"> that support keeps<br class="mb"> growing as they do.</p>
   </div></div></div>
 
   <div class="stageWrap" id="stageWrap"><div class="stage" id="stage"><span class="pill" id="pill"></span>
@@ -2930,7 +2935,7 @@ let letterPlayed=false,letterTimers=[],l1Done=false;const LB=document.getElement
 const l1w=()=>[...LB.querySelectorAll('p.l1 .w')],l2w=()=>[...LB.querySelectorAll('p.l2 .w')];
 function playLetter(){letterTimers.forEach(clearTimeout);letterTimers=[];l1Done=false;LB.classList.remove('ghost');LS.classList.remove('done');LB.querySelectorAll('.w').forEach(w=>w.classList.remove('on'));
  if(reduce){LB.querySelectorAll('.w').forEach(w=>w.classList.add('on'));l1Done=true;return}
- LS.classList.remove('l1done','ghosted');let t=600;LB.querySelectorAll('p.l1').forEach((p,pi)=>{p.querySelectorAll('.w').forEach((w,i)=>{letterTimers.push(setTimeout(()=>w.classList.add('on'),t));t+=170});t+=pi===1?2300:1500});
+ LS.classList.remove('l1done','ghosted');let t=600;LB.querySelectorAll('p.l1').forEach((p,pi)=>{p.querySelectorAll('.w').forEach((w,i)=>{letterTimers.push(setTimeout(()=>w.classList.add('on'),t));t+=170});t+=1500});
  t+=200;letterTimers.push(setTimeout(()=>{l1Done=true;LS.classList.add('l1done');fillLetter()},t));letterPlayed=true}
 function finishL1(){if(l1Done)return;letterTimers.forEach(clearTimeout);l1w().forEach(w=>w.classList.add('on'));l1Done=true;LS.classList.add('l1done')}
 function fillLetter(){if(route!=='membership')return;const r=LS.getBoundingClientRect();const range=LS.offsetHeight-innerHeight;const p=clamp(-r.top/range,0,1);if(p>.015)finishL1();if(!l1Done)return;if(p>.02&&!LB.classList.contains('ghost')){LB.classList.add('ghost');LS.classList.add('ghosted')}if(!LB.classList.contains('ghost'))return;const ws=l2w(),n=ws.length;const q=clamp((p-.07)/.7,0,1);ws.forEach((w,i)=>w.classList.toggle('on',q*n>i+.2));LS.classList.toggle('done',p>.8);
@@ -2965,7 +2970,12 @@ function ftGap(){}
 function toneBurst(){const t0=performance.now();(function f(){updTone(true);if(performance.now()-t0<1800)requestAnimationFrame(f)})()}
 addEventListener('hashchange',toneBurst);addEventListener('load',toneBurst);setTimeout(toneBurst,300);addEventListener('resize',()=>updTone(true));
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const y=scrollY;revealDir();if(mOpen&&mNav)placeMega(mNav);if(route==='home'){{const sh=stripH(),on=hhead.classList.contains('scrolled');if(!on&&y>sh-6)hhead.classList.add('scrolled');else if(on&&y<sh-20)hhead.classList.remove('scrolled')}layoutIsland();updTone();layoutFan()}else if(route==='membership'){stripH();document.body.classList.toggle('mscrolled',y>30);updTone();layoutIsland();fillLetter();paintBg();spy()}parallax()})}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{ANCH=anchors();onScroll()});
+addEventListener('scroll',onScroll,{passive:true});
+/* fill the area under the phone browser's bottom bar with whatever colour the page shows there */
+{const skipFixed=el=>{for(let p=el;p&&p!==document.body;p=p.parentElement){const ps=getComputedStyle(p).position;if(ps==='fixed')return true}return false};
+ let lastC='';function syncCanvas(){let c='';if(route==='membership'&&typeof colorAt==='function'){c=colorAt(scrollY+innerHeight)}else{const els=document.elementsFromPoint(innerWidth/2,innerHeight-3);for(const e of els){if(e===document.documentElement)break;if(skipFixed(e))continue;let p=e;while(p&&p!==document.documentElement){const bg=(p===document.body&&p.style.backgroundColor)||getComputedStyle(p).backgroundColor,m=bg.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.6)){c=bg;break}p=p.parentElement}if(c)break}}if(!c)c=getComputedStyle(document.documentElement).getPropertyValue('--sand').trim()||'#FBF8F4';if(c!==lastC){lastC=c;document.documentElement.style.backgroundColor=c;let tm=document.querySelector('meta[name=theme-color]');if(!tm){tm=document.createElement('meta');tm.name='theme-color';document.head.appendChild(tm)}tm.content=c}}
+ let scT=0,scE;addEventListener('scroll',()=>{clearTimeout(scE);scE=setTimeout(syncCanvas,260);if(scT)return;scT=requestAnimationFrame(()=>{scT=0;syncCanvas()})},{passive:true});addEventListener('hashchange',()=>setTimeout(syncCanvas,400));addEventListener('resize',syncCanvas);setTimeout(syncCanvas,300);setTimeout(syncCanvas,1500)}
+addEventListener('resize',()=>{ANCH=anchors();onScroll()});
 
 /* ---------- JOIN ---------- */
 const HS={"1_stage":[["HOME",48,34,112,28],["HOME",1306,36,86,23],["1_stage_caring",732,323,420,420,1],["2_about",652,830,137,56]],"1_stage_caring":[["HOME",48,34,112,28],["HOME",1306,36,86,23],["1_stage",288,323,420,420,1],["2_about_caring",652,830,137,56]],"2_about":[["HOME",48,34,112,28],["HOME",1306,36,86,23],["2_about_caring",728,758,128,23],["3_moment_preparing",652,821,137,56]],"2_about_caring":[["HOME",48,34,112,28],["HOME",1306,36,86,23],["3_moment_caring",652,807,137,56]],"3_moment_preparing":[["HOME",48,28,112,28],["4_bundle",641,852,159,56]],"3_moment_caring":[["HOME",48,28,112,28],["4_bundle",641,852,159,56]],"4_bundle":[["HOME",48,34,112,28],["HOME",1306,36,86,23],["5_checkout",610,867,221,56]],"5_checkout":[["HOME",48,34,112,28],["HOME",1306,36,86,23],["6_welcome",88,643,137,56]],"6_welcome":[["HOME",48,32,112,28],["HOME",1306,35,86,23],["URL:https://www.figma.com/proto/VRI6P5FUVj2nm6ptf9X4Ik/Owlet-Brand-Foundation?node-id=869-2096&starting-point-node-id=861%3A2&scaling=contain&hide-ui=1",730,146,620,718,1]]};
